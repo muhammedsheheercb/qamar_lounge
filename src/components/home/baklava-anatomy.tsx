@@ -6,44 +6,48 @@ import { useEffect, useRef, useState } from "react";
 import { ROUTES } from "@/lib/routes";
 import { cn } from "@/lib/utils";
 
-type Scene = import("@/lib/webgl/burger-scene").BurgerScene;
+type Scene = import("@/lib/webgl/baklava-scene").BaklavaScene;
 
-/** Each step names the layer(s) it is about (0 = bottom bun … 6 = top bun). */
+/**
+ * Each step names the layers it is about, by stack position: 0–5 bottom
+ * filo, 6 nut filling, 7–12 top filo, 13 syrup, 14 pistachio. The first
+ * entry is the one the callout points at.
+ */
 const STEPS = [
   {
-    title: "Toasted bun",
-    label: "Toasted bun",
-    layers: [6, 0],
-    text: "A soft sesame bun, toasted top and bottom so it holds everything in.",
+    title: "Paper-thin filo",
+    label: "Filo pastry",
+    layers: [3, 0, 1, 2, 4, 5],
+    text: "Sheet after sheet of paper-thin filo pastry, baked until crisp and golden.",
   },
   {
-    title: "House sauce",
-    label: "House sauce",
-    layers: [5],
-    text: "Our own house sauce, spread generously under the lid.",
+    title: "Chopped nut filling",
+    label: "Nut filling",
+    layers: [6],
+    text: "A generous layer of chopped nuts at the heart of every piece.",
   },
   {
-    title: "100% beef patty",
-    label: "100% beef",
-    layers: [3],
-    text: "A 100% beef patty. Go double if you are properly hungry.",
+    title: "More filo on top",
+    label: "Top layers",
+    layers: [10, 7, 8, 9, 11, 12],
+    text: "More filo above the filling, for that shattering first bite.",
   },
   {
-    title: "Melted cheese",
-    label: "Cheese",
-    layers: [4],
-    text: "A slice of cheese melted over the beef, right to the edges.",
+    title: "Sweet syrup",
+    label: "Syrup",
+    layers: [13],
+    text: "Finished with a sweet syrup that soaks down through every layer.",
   },
   {
-    title: "Fresh & crunchy",
-    label: "Lettuce & tomato",
-    layers: [1, 2],
-    text: "Crisp lettuce and ripe tomato to cut through all that richness.",
+    title: "Crushed pistachio",
+    label: "Pistachio",
+    layers: [14],
+    text: "Crushed pistachio on top, for colour and a little crunch.",
   },
 ];
 
 const POSTER = {
-  src: "/images/photos/burger-render.png",
+  src: "/images/photos/baklava-render.png",
   width: 720,
   height: 960,
 };
@@ -53,22 +57,23 @@ const smooth = (a: number, b: number, v: number) => {
   const t = clamp01((v - a) / (b - a));
   return t * t * (3 - 2 * t);
 };
+const pad = (n: number) => String(n).padStart(2, "0");
 
 /**
- * "Built layer by layer": a pinned section where scrolling pulls a 3D Qamar
- * beef burger apart layer by layer, walks through each layer beside it and
- * puts it back together. three.js loads only near the viewport; a still
- * render shows until then (and without WebGL).
+ * "Built layer by layer": a pinned section where scrolling pulls a 3D piece
+ * of Qamar's baklava apart layer by layer, walks through each layer beside
+ * it and puts it back together. three.js loads only near the viewport; a
+ * still render shows until then (and without WebGL).
  */
-export function BurgerAnatomy({ price }: { price: string }) {
+export function BaklavaAnatomy({ price }: { price: string }) {
   const sectionRef = useRef<HTMLElement>(null);
   const wrapRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const calloutRef = useRef<HTMLDivElement>(null);
   const sceneRef = useRef<Scene | null>(null);
+  const stepRef = useRef(0);
   const [step, setStep] = useState(0);
   const [ready, setReady] = useState(false);
-  const stepRef = useRef(0);
 
   // Scroll → split amount, turn and current step.
   useEffect(() => {
@@ -89,7 +94,7 @@ export function BurgerAnatomy({ price }: { price: string }) {
         stepRef.current = s;
         setStep(s);
       }
-      sceneRef.current?.set(split, -0.5 + p * Math.PI * 1.1, STEPS[s].layers);
+      sceneRef.current?.set(split, -0.6 + p * Math.PI * 0.9, STEPS[s].layers);
       const c = calloutRef.current;
       if (c) c.style.opacity = split > 0.6 ? "1" : "0";
     };
@@ -124,12 +129,12 @@ export function BurgerAnatomy({ price }: { price: string }) {
       window.matchMedia("(max-width: 767px), (pointer: coarse)").matches;
 
     const boot = () =>
-      import("@/lib/webgl/burger-scene")
-        .then(({ BurgerScene }) => {
+      import("@/lib/webgl/baklava-scene")
+        .then(({ BaklavaScene }) => {
           if (disposed) return;
           let scene: Scene;
           try {
-            scene = new BurgerScene(canvas, {
+            scene = new BaklavaScene(canvas, {
               lowPower,
               still: reduced || saveData,
             });
@@ -140,7 +145,7 @@ export function BurgerAnatomy({ price }: { price: string }) {
           scene.onAnchor = (x, y) => {
             const c = calloutRef.current;
             if (!c) return;
-            // Keep the label inside the canvas on narrow screens.
+            // Keep the label inside the canvas.
             const w =
               (c.firstElementChild as HTMLElement | null)?.offsetWidth ?? 0;
             const max = wrap.clientWidth - 4;
@@ -209,7 +214,7 @@ export function BurgerAnatomy({ price }: { price: string }) {
     >
       <div className="sticky top-0 h-screen overflow-hidden">
         <div
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_68%_45%,rgb(228_203_146/0.2),transparent_60%)]"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_68%_45%,rgb(228_203_146/0.22),transparent_60%)]"
           aria-hidden="true"
         />
         <div className="container relative grid h-full grid-rows-[minmax(0,1fr)_auto] items-center gap-y-2 pt-20 pb-24 lg:grid-rows-1 lg:py-0">
@@ -217,7 +222,7 @@ export function BurgerAnatomy({ price }: { price: string }) {
             ref={wrapRef}
             className="relative col-span-12 h-full max-h-[52vh] w-full lg:order-2 lg:col-span-6 lg:col-start-7 lg:h-[86vh] lg:max-h-none"
             role="img"
-            aria-label={`A 3D Qamar beef burger coming apart layer by layer; now showing: ${current.title}`}
+            aria-label={`A 3D piece of baklava coming apart layer by layer; now showing: ${current.title}`}
           >
             <Image
               src={POSTER.src}
@@ -258,7 +263,7 @@ export function BurgerAnatomy({ price }: { price: string }) {
                 className="size-1.5 rounded-full bg-terracotta"
                 aria-hidden="true"
               />
-              Anatomy of the Qamar burger
+              Anatomy of our baklava
             </p>
             <h2 id="anatomy-title" className="display-3 mt-3 text-ink lg:mt-4">
               Built layer <span className="text-olive">by layer.</span>
@@ -275,7 +280,7 @@ export function BurgerAnatomy({ price }: { price: string }) {
                   )}
                 >
                   <span className="font-heading text-sm text-olive">
-                    {String(i + 1).padStart(2, "0")}
+                    {pad(i + 1)}
                   </span>
                   <span className="h4">{s.title}</span>
                 </li>
@@ -283,8 +288,7 @@ export function BurgerAnatomy({ price }: { price: string }) {
             </ol>
             <p className="h5 mt-3 flex items-baseline gap-2 text-ink lg:hidden">
               <span className="font-heading text-sm text-olive">
-                {String(step + 1).padStart(2, "0")} /{" "}
-                {String(STEPS.length).padStart(2, "0")}
+                {pad(step + 1)} / {pad(STEPS.length)}
               </span>
               {current.title}
             </p>
@@ -292,12 +296,12 @@ export function BurgerAnatomy({ price }: { price: string }) {
               {current.text}
             </p>
             <p className="mt-4 text-sm text-ink lg:mt-6">
-              Beef Burger · from {price}, served with chips ·{" "}
+              Baklava · {price} ·{" "}
               <Link
-                href={`${ROUTES.menu}#burgers`}
+                href={`${ROUTES.menu}#baklava`}
                 className="text-olive underline-offset-4 hover:underline"
               >
-                See all burgers
+                See all desserts
               </Link>
             </p>
           </div>

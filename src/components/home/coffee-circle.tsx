@@ -8,8 +8,7 @@ import { power1Out } from "@/lib/ease";
 import { ROUTES } from "@/lib/routes";
 import { createScrub, enterLeaveProgress } from "@/lib/scrub";
 
-const RING_TEXT =
-  "Coffee ✦ Karak tea ✦ Desserts ✦ Fresh juices ✦ Milkshakes ✦ Moroccan tea ✦ ";
+const RING_TEXT = "Coffee, karak & something sweet. Yalla!";
 
 const LINKS = [
   { label: "Coffees", href: `${ROUTES.menu}#coffees` },
@@ -17,19 +16,25 @@ const LINKS = [
   { label: "Desserts", href: `${ROUTES.menu}#desserts` },
 ] as const;
 
-/** Coffee, tea & desserts: rotating ring text around a round photo (65° → -115°, scrub 2). */
+/**
+ * Picks up where the mocktail circle leaves off: the same deep olive, a round
+ * photo and a ring of big type that turns as you scroll (65° → -115°, scrub 2).
+ */
 export function CoffeeCircle() {
   const ref = useRef<HTMLDivElement>(null);
   const spinRef = useRef<SVGSVGElement>(null);
+  const photoRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const el = ref.current;
     const spin = spinRef.current;
-    if (!el || !spin) return;
+    const photo = photoRef.current;
+    if (!el || !spin || !photo) return;
     const scrub = createScrub(
       2,
       (p) => {
         spin.style.rotate = `${65 - 180 * power1Out(p)}deg`;
+        photo.style.rotate = `${-12 + 24 * p}deg`;
       },
       enterLeaveProgress(el),
     );
@@ -42,74 +47,68 @@ export function CoffeeCircle() {
   }, []);
 
   return (
-    <section className="overflow-hidden">
-      <div className="apply-py pattern-star bg-cream text-ink">
-        <div className="container">
-          <div className="grid grid-cols-12">
-            <div className="col-span-12 lg:col-span-8 lg:col-start-3">
-              <div ref={ref} className="pointer-events-none">
-                <div className="images relative p-[11.5%]">
-                  <div className="hairline relative aspect-square w-full overflow-hidden rounded-full">
-                    <Image
-                      src={PHOTOS.arabicCoffee.src}
-                      alt={PHOTOS.arabicCoffee.alt}
-                      fill
-                      sizes="(min-width: 1024px) 50vw, 80vw"
-                      className="object-cover"
-                    />
-                  </div>
-                  <svg
-                    ref={spinRef}
-                    viewBox="0 0 1000 1000"
-                    className="circle-text-spin absolute top-0 left-0 aspect-square w-full"
-                    style={{ rotate: "65deg" }}
-                    aria-hidden="true"
-                  >
-                    <defs>
-                      <path
-                        id="coffee-ring"
-                        d="M500,500 m-440,0 a440,440 0 1,1 880,0 a440,440 0 1,1 -880,0"
-                      />
-                    </defs>
-                    <circle
-                      cx="500"
-                      cy="500"
-                      r="485"
-                      fill="none"
-                      stroke="#c5a46d"
-                      strokeOpacity="0.6"
-                    />
-                    <text
-                      className="font-heading uppercase"
-                      fill="#65734b"
-                      fontSize="64"
-                      letterSpacing="6"
-                    >
-                      <textPath href="#coffee-ring" textLength="2740">
-                        {RING_TEXT}
-                      </textPath>
-                    </text>
-                  </svg>
+    <section className="block-coffee scheme-olive overflow-hidden bg-paper text-ink">
+      <div className="container pt-[12vh] pb-24 md:pb-32">
+        <div className="grid grid-cols-12">
+          <div className="col-span-12 sm:col-span-10 sm:col-start-2 lg:col-span-6 lg:col-start-4">
+            <div ref={ref} className="pointer-events-none">
+              <div className="relative p-[14%]">
+                <div
+                  ref={photoRef}
+                  className="relative aspect-square w-full overflow-hidden rounded-full"
+                >
+                  <Image
+                    src={PHOTOS.arabicCoffee.src}
+                    alt={PHOTOS.arabicCoffee.alt}
+                    fill
+                    sizes="(min-width: 1024px) 40vw, 80vw"
+                    className="scale-110 object-cover"
+                  />
                 </div>
-              </div>
-              <h2 className="sr-only">Coffee, tea and desserts</h2>
-              <div className="mt-8 flex flex-wrap justify-center gap-2 md:mt-12">
-                {LINKS.map((l) => (
-                  <Link
-                    key={l.href}
-                    href={l.href}
-                    className="btn btn-outline-light w-[28vw] px-2! text-center sm:w-32"
+                <svg
+                  ref={spinRef}
+                  viewBox="0 0 1000 1000"
+                  className="absolute top-0 left-0 aspect-square w-full overflow-visible"
+                  style={{ rotate: "65deg" }}
+                  aria-hidden="true"
+                >
+                  <defs>
+                    <path
+                      id="coffee-ring"
+                      d="M500,500 m-428,0 a428,428 0 1,1 856,0 a428,428 0 1,1 -856,0"
+                    />
+                  </defs>
+                  <text
+                    className="font-display uppercase"
+                    fill="#faf7f0"
+                    fontSize="124"
                   >
-                    {l.label}
-                  </Link>
-                ))}
+                    <textPath
+                      href="#coffee-ring"
+                      textLength="2050"
+                      lengthAdjust="spacing"
+                    >
+                      {RING_TEXT}
+                    </textPath>
+                  </text>
+                </svg>
               </div>
-              <div className="mt-4 flex justify-center md:mt-6">
-                <p className="text-center font-heading text-lg text-ink-soft uppercase">
-                  Karak, Moroccan mint or a flat-out Dubai chocolate cake —
-                  something sweet for every table
-                </p>
-              </div>
+            </div>
+            <h2 className="sr-only">Coffee, tea and desserts</h2>
+            <p className="mt-6 text-center font-heading text-base text-ink-soft uppercase md:mt-10 md:text-lg">
+              Karak, Moroccan mint or a flat-out Dubai chocolate cake —
+              something sweet for every table
+            </p>
+            <div className="mt-6 flex flex-wrap justify-center gap-2">
+              {LINKS.map((l) => (
+                <Link
+                  key={l.href}
+                  href={l.href}
+                  className="btn btn-outline-light w-[26vw] px-2! text-center sm:w-32"
+                >
+                  {l.label}
+                </Link>
+              ))}
             </div>
           </div>
         </div>

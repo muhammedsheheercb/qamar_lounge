@@ -261,20 +261,18 @@ export function PlatesEffects({ plates }: { plates: Plate[] }) {
             };
           }),
         );
-        const scrub = createScrub(
-          0.3,
-          (p) => {
+        // Read the scroll position in the same frame the text is drawn, so the
+        // names move locked to the page instead of trailing behind it.
+        let lastP = -1;
+        local.push(
+          gl.onTick(() => {
+            const p = enterLeaveProgress(root);
+            if (p === lastP) return;
+            lastP = p;
             for (const { m, from, to } of all)
               m.position.y = from + (to - from) * p;
-          },
-          enterLeaveProgress(root),
+          }),
         );
-        const onScroll = () => scrub.set(enterLeaveProgress(root));
-        window.addEventListener("scroll", onScroll, { passive: true });
-        local.push(() => {
-          window.removeEventListener("scroll", onScroll);
-          scrub.stop();
-        });
       };
 
       plates.forEach((plate, index) => {

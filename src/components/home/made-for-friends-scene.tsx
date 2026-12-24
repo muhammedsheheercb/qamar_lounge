@@ -248,20 +248,12 @@ export function MadeForFriendsScene() {
           className="pointer-events-none absolute top-1/2 left-1/2 flex h-3/4 w-3/4 items-center justify-center"
           style={{ transform: "translate(-50%, -50%)" }}
         >
-          <p className="flex -rotate-[8deg] flex-col items-center font-display leading-[0.82] text-olive uppercase select-none">
-            <span
-              className="text-[clamp(2.4rem,7vw,6.5rem)]"
-              style={{
-                color: "transparent",
-                WebkitTextStroke: "1.5px #65734b",
-              }}
-            >
-              Made
-            </span>
-            <span className="font-heading text-[clamp(1rem,2.2vw,1.9rem)] tracking-[0.4em] text-terracotta">
-              — for —
-            </span>
-            <span className="text-[clamp(2.6rem,8vw,7.4rem)]">Sharing</span>
+          <p
+            className="flex flex-col items-center font-display text-[clamp(2.5rem,6.2vw,6.4rem)] leading-[0.86] text-terracotta uppercase select-none"
+            style={{ transform: "rotate(-5deg) skewX(-6deg)" }}
+          >
+            <span>Made for</span>
+            <span className="text-[1.12em]">Sharing</span>
           </p>
         </div>
       </div>

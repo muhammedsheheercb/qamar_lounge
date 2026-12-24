@@ -57,9 +57,11 @@ export function TextClipReveal({
   const [lines, setLines] = useState<string[][] | null>(null);
   const words = text.trim().split(/\s+/);
 
-  const raw = useScrollRange(ref, ({ top, height, vh }) => [
+  // Desktop: done when the text's centre reaches mid-screen. Phones: done
+  // while it is still low on screen, so it is never read half-clipped.
+  const raw = useScrollRange(ref, ({ top, height, vh, vw }) => [
     top - vh,
-    top + height / 2 - vh / 2,
+    top + height / 2 - vh * (vw < 768 ? 0.78 : 0.5),
   ]);
   const progress = useScrub(raw, 0.5);
 

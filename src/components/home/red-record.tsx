@@ -6,25 +6,22 @@ import { CinemaTitle } from "@/components/motion/cinema-title";
 import { TextClipReveal } from "@/components/motion/text-clip-reveal";
 import { BRAND } from "@/lib/brand";
 import { power1In, power1Out } from "@/lib/ease";
-import { findItem, formatPrice, type MenuItem } from "@/lib/menu-data";
 import { ROUTES } from "@/lib/routes";
 import { createScrub } from "@/lib/scrub";
 
-const pick = (slugs: string[]) =>
-  slugs.map(findItem).filter((i): i is MenuItem => Boolean(i));
-
-/** Portrait looping clip with the menu items it leads to laid over it. */
+/** Portrait looping clip with a short centred headline over it. */
 function VideoCard({
   eyebrow,
   title,
-  items,
+  cta,
   href,
   video,
   className,
 }: {
   eyebrow: string;
-  title: string;
-  items: MenuItem[];
+  /** Headline, one line per array entry. */
+  title: string[];
+  cta: string;
   href: string;
   /** Base path in /public/videos: `<video>.webm`, `.mp4` and `-poster.jpg`. */
   video: string;
@@ -80,23 +77,19 @@ function VideoCard({
         <source src={`${video}.webm`} type="video/webm" />
         <source src={`${video}.mp4`} type="video/mp4" />
       </video>
-      <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_top,rgb(41_40_32/0.88)_0%,rgb(41_40_32/0.55)_38%,transparent_65%)]" />
-      <div className="relative p-5 xl:p-6">
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgb(41_40_32/0.55),rgb(41_40_32/0.25)_70%)]" />
+      <div className="relative flex h-full flex-col items-center justify-center p-5 text-center xl:p-6">
         <p className="h6 text-gold-light">{eyebrow}</p>
-        <p className="h3 mt-2">{title}</p>
-        <ul className="mt-4 flex flex-col gap-2.5">
-          {items.map((i) => (
-            <li
-              key={i.slug}
-              className="flex items-baseline justify-between gap-3 border-b border-paper/20 pb-2 text-sm"
-            >
-              <span>{i.name}</span>
-              <span className="text-gold-light">
-                {formatPrice(i.prices[0].pence)}
-              </span>
-            </li>
+        <p className="mt-3 font-display text-[clamp(2.6rem,4.6vw,4.4rem)]! leading-[0.85] uppercase drop-shadow-[0_4px_18px_rgb(0_0_0/0.45)]">
+          {title.map((line) => (
+            <span key={line} className="block">
+              {line}
+            </span>
           ))}
-        </ul>
+        </p>
+        <p className="absolute inset-x-0 bottom-5 font-heading text-sm tracking-[0.2em] text-paper/85 uppercase transition-colors group-hover:text-gold-light">
+          {cta} →
+        </p>
       </div>
     </a>
   );
@@ -113,13 +106,6 @@ export function RedRecord() {
   const recordRef = useRef<HTMLImageElement>(null);
   const imgWrapRef = useRef<HTMLDivElement>(null);
   const p1Ref = useRef<HTMLDivElement>(null);
-  const shisha = pick(["al-fakher", "premier-frozen", "savacco"]);
-  const pours = pick([
-    "the-colada",
-    "mojito",
-    "fresh-lemon-mint",
-    "dubai-milkshake",
-  ]);
   const p2Ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -231,7 +217,7 @@ export function RedRecord() {
                       >
                         <div
                           ref={maskRef}
-                          className="circle-mask absolute top-1/2 left-1/2 h-full w-full -translate-x-1/2 -translate-y-1/2 rounded-full border border-gold/30 bg-[radial-gradient(circle,#5a6744_0%,#3f4a32_55%,#323b27_100%)]"
+                          className="circle-mask absolute top-1/2 left-1/2 h-full w-full -translate-x-1/2 -translate-y-1/2 rounded-full border border-gold/30 bg-olive-deep"
                         />
                         <Image
                           ref={recordRef}
@@ -249,8 +235,8 @@ export function RedRecord() {
                         <div ref={p1Ref}>
                           <VideoCard
                             eyebrow="Shisha lounge"
-                            title="Flavours on the coals"
-                            items={shisha}
+                            title={["Slow", "smoke"]}
+                            cta="Shisha menu"
                             href={`${ROUTES.menu}#shisha-lounge`}
                             video="/videos/shisha-smoke"
                             className="player-1"
@@ -263,8 +249,8 @@ export function RedRecord() {
                         <div ref={p2Ref}>
                           <VideoCard
                             eyebrow="Pair it with"
-                            title="From the bar"
-                            items={pours}
+                            title={["Zero", "proof"]}
+                            cta="Mocktails"
                             href={`${ROUTES.menu}#mocktails`}
                             video="/videos/shisha-citrus"
                             className="player-2"

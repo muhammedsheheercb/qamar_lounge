@@ -30,7 +30,7 @@ export default function ContactPage() {
               </p>
               <InquiryForm />
             </div>
-            <div className="relative col-span-12 py-12 md:py-16 xl:col-span-5 xl:col-start-8 xl:py-0">
+            <div className="relative isolate col-span-12 py-12 md:py-16 xl:col-span-5 xl:col-start-8 xl:py-0">
               <div className="hairline absolute top-0 left-1/2 -z-10 h-full w-[calc(100vw-1rem)] -translate-x-1/2 rounded-xl bg-cream pattern-star xl:hidden" />
               <h2 className="display-3 text-olive-deep">Visit the lounge</h2>
               <div className="mt-2 grid">

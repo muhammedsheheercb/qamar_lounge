@@ -168,7 +168,7 @@ export function Header() {
                 <div className="toggle hairline relative float-right flex h-12 w-12 flex-col items-end justify-center rounded-xl bg-card px-[.85rem]">
                   <div className="top h-[2px] w-5 rounded-full bg-olive transition" />
                   <div className="bottom mt-1.5 h-[2px] w-5 rounded-full bg-olive transition" />
-                  <div className="extra mt-1.5 ml-1 h-[2px] w-3 rounded-full bg-cream opacity-100 transition-[opacity,translate]" />
+                  <div className="extra mt-1.5 ml-1 h-[2px] w-3 rounded-full bg-olive opacity-100 transition-[opacity,translate]" />
                 </div>
               </button>
             </div>

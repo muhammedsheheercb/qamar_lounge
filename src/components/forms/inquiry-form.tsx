@@ -191,7 +191,7 @@ export function InquiryForm() {
         <Field
           label="Preferred date*"
           htmlFor="inq-date"
-          className="col-span-6 md:col-span-4"
+          className="col-span-12 min-[420px]:col-span-6 md:col-span-4"
         >
           <Input
             id="inq-date"
@@ -207,7 +207,7 @@ export function InquiryForm() {
         <Field
           label="Preferred time*"
           htmlFor="inq-time"
-          className="col-span-6 md:col-span-4"
+          className="col-span-12 min-[420px]:col-span-6 md:col-span-4"
         >
           <Input
             id="inq-time"

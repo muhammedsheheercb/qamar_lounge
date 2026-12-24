@@ -35,16 +35,16 @@ export function Celebrations({ className }: { className?: string }) {
           <div className="hairline absolute top-0 left-0 h-full w-full rounded-2xl bg-card lg:w-[calc(50%-.25rem)]" />
           <div className="grid">
             <div className="relative col-span-12 lg:col-span-6">
-              <p className="absolute top-0 right-0 m-4 text-xs tracking-[0.3em] text-olive/80 uppercase md:m-6">
+              <p className="absolute top-0 right-0 left-0 m-5 text-center text-xs tracking-[0.3em] text-olive/80 uppercase md:left-auto md:m-6 md:text-right">
                 ✦ {SITE.tagline} ✦
               </p>
             </div>
           </div>
           <div className="container relative grid">
-            <article className="col-span-12 grid h-full pt-40 pb-6 md:py-28 lg:col-span-6 lg:col-start-1 lg:items-end lg:pt-48 lg:pb-12 xl:min-h-[49vw] xl:pt-64 xl:pb-24">
+            <article className="col-span-12 grid h-full pt-16 pb-10 md:py-28 lg:col-span-6 lg:col-start-1 lg:items-end lg:pt-48 lg:pb-12 xl:min-h-[49vw] xl:pt-64 xl:pb-24">
               <div className="col-span-12 md:col-span-8 lg:col-span-11 xl:col-span-8">
                 <TextClipReveal
-                  className="display-3 mb-8 font-display text-olive xl:mb-10"
+                  className="display-3 mb-6 font-display text-olive md:mb-8 xl:mb-10"
                   text="Your new celebration spot"
                 />
                 <div className="editor-text text-ink-soft">

@@ -34,7 +34,7 @@ Add the `scheme-olive` class to a section to flip the same tokens to the deep-ol
 Every dish, drink, dessert and shisha card has a photo slot. Add `public/images/<slug>.jpg` (`.jpeg`, `.png` and `.webp` also work), then rebuild or restart.
 The slugs are in `src/lib/menu-data.ts`, for example `public/images/mixed-mezze.jpg`.
 
-The home page plates and dish cards use these photos; the menu page is text only.
+The home page plates and dish list use these photos; the menu page is text only.
 Thirteen dishes currently use openly licensed Wikimedia Commons photos (as do the section photos in `public/images/photos/`).
 They are illustrative, not photos of Qamar's own food: replace them with your own photography when you have it, and remove the matching entry from `src/lib/photo-credits.ts`.
 
@@ -45,14 +45,14 @@ Each clip has a VP9 `.webm`, an H.264 `.mp4` fallback and a `-poster.jpg` still:
 They play only while on screen and stay on the poster for visitors who prefer reduced motion.
 The original 4K files in `public/videos/` are not used by the site; delete them before deploying to keep the build small.
 
-## Burger anatomy (3D)
+## Baklava anatomy (3D)
 
-"Built layer by layer" (`src/components/home/burger-anatomy.tsx` and `src/lib/webgl/burger-scene.ts`) is a pinned, scroll-driven section.
-As visitors scroll, the Beef Burger, built procedurally in three.js, comes apart layer by layer beside a numbered list, then goes back together.
+"Built layer by layer" (`src/components/home/baklava-anatomy.tsx` and `src/lib/webgl/baklava-scene.ts`) is a pinned, scroll-driven section.
+As visitors scroll, a piece of baklava, built procedurally in three.js, comes apart layer by layer: filo, nut filling, more filo, syrup and pistachio. It then goes back together.
 The step texts live in `STEPS` in the component.
-`public/images/photos/burger-render.png` is a still render of the model. It shows while the scene loads and stays visible if WebGL is unavailable.
+`public/images/photos/baklava-render.png` is a still render of the model. It shows while the scene loads and stays visible if WebGL is unavailable.
 
-The dish cards after it ("Shared. Properly shared.") are listed in `HITS` in `src/components/home/greatest-hits.tsx`.
+The numbered dish list after it ("Shared. Properly shared.") is set in `HITS` in `src/components/home/greatest-hits.tsx`.
 
 ## 3D shisha
 

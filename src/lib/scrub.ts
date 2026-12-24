@@ -1,9 +1,8 @@
-import { animate } from "framer-motion";
-import { POWER3_OUT_BEZIER } from "./ease";
-
 /**
- * Imperative ScrollTrigger-style scrub: `set(target)` makes the value chase
- * `target` over `seconds` with power3.out; `seconds <= 0` applies instantly.
+ * ScrollTrigger-style scrub: `set(target)` makes the value glide towards
+ * `target`, settling in about `seconds`; `seconds <= 0` applies instantly.
+ * One frame-synced rAF loop chases the latest target (no tween restarts on
+ * every scroll event), so it stays smooth on phones too.
  */
 export function createScrub(
   seconds: number,
@@ -11,27 +10,40 @@ export function createScrub(
   initial = 0,
 ) {
   let value = initial;
-  let stop: (() => void) | undefined;
+  let target = initial;
+  let raf = 0;
+  let last = 0;
+  const tau = Math.max(seconds, 0.001) / 4;
   onUpdate(value);
+  const loop = (now: number) => {
+    const dt = Math.min(0.1, Math.max(0, (now - last) / 1000));
+    last = now;
+    value += (target - value) * (1 - Math.exp(-dt / tau));
+    if (Math.abs(target - value) < 1e-4) {
+      value = target;
+      onUpdate(value);
+      raf = 0;
+      return;
+    }
+    onUpdate(value);
+    raf = requestAnimationFrame(loop);
+  };
   return {
-    set(target: number) {
-      stop?.();
+    set(next: number) {
+      target = next;
       if (seconds <= 0) {
-        value = target;
+        value = next;
         onUpdate(value);
         return;
       }
-      stop = animate(value, target, {
-        duration: seconds,
-        ease: [...POWER3_OUT_BEZIER],
-        onUpdate: (v) => {
-          value = v;
-          onUpdate(v);
-        },
-      }).stop;
+      if (!raf) {
+        last = performance.now();
+        raf = requestAnimationFrame(loop);
+      }
     },
     stop() {
-      stop?.();
+      cancelAnimationFrame(raf);
+      raf = 0;
     },
   };
 }

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Link } from "next-view-transitions";
-import { BurgerAnatomy } from "@/components/home/burger-anatomy";
+import { BaklavaAnatomy } from "@/components/home/baklava-anatomy";
 import { Celebrations } from "@/components/home/celebrations";
 import { CoffeeCircle } from "@/components/home/coffee-circle";
 import { FindUs } from "@/components/home/find-us";
@@ -57,7 +57,7 @@ export default function HomePage() {
       />
       <section className="overflow-hidden">
         <div className="container grid text-center">
-          <div className="col-span-10 col-start-2 md:col-span-6 md:col-start-4 xl:col-span-6 xl:col-start-4">
+          <div className="col-span-10 col-start-2 sm:col-span-6 sm:col-start-4 lg:col-span-4 lg:col-start-5">
             <MadeForFriendsScene />
           </div>
           <TextClipReveal
@@ -87,13 +87,13 @@ export default function HomePage() {
           </div>
         </section>
       </div>
-      <BurgerAnatomy
-        price={formatPrice(findItem("beef-burger")?.prices[0].pence ?? 999)}
-      />
-      <GreatestHits />
       <LoungeBand />
       <RedRecord />
       <CoffeeCircle />
+      <BaklavaAnatomy
+        price={formatPrice(findItem("baklava")?.prices[0].pence ?? 800)}
+      />
+      <GreatestHits />
       <ShishaLounge />
       <MenuGroups />
       <Celebrations className="mt-2" />
