@@ -47,8 +47,8 @@ export function CoffeeCircle() {
   }, []);
 
   return (
-    <section className="block-coffee scheme-olive overflow-hidden bg-paper text-ink">
-      <div className="container pt-[12vh] pb-24 md:pb-32">
+    <section className="block-coffee scheme-olive relative z-10 -mt-[22vh] overflow-hidden bg-paper text-ink sm:-mt-[16vh] md:-mt-[10vh]">
+      <div className="container pt-2 pb-4 md:pt-8 md:pb-16">
         <div className="grid grid-cols-12">
           <div className="col-span-12 sm:col-span-10 sm:col-start-2 lg:col-span-6 lg:col-start-4">
             <div ref={ref} className="pointer-events-none">

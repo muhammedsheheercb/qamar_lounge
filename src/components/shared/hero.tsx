@@ -1,13 +1,17 @@
 import Image from "next/image";
 import { CinemaTitle } from "@/components/motion/cinema-title";
+import { HeroShisha3D } from "@/components/shared/hero-shisha-3d";
+import { HeroSmoke } from "@/components/shared/hero-smoke";
 import { cn } from "@/lib/utils";
 
 interface HeroProps {
   primary: string;
   secondary: string;
   title: string;
-  image: { src: string; width: number; height: number; alt?: string };
+  image?: { src: string; width: number; height: number; alt?: string };
   imageClassName?: string;
+  /** Render the full-stage interactive 3D luxury shisha centerpiece instead of a flat image. */
+  shisha3D?: boolean;
 }
 
 function MaskBorders() {
@@ -103,9 +107,15 @@ export function Hero({
   title,
   image,
   imageClassName,
+  shisha3D = false,
 }: HeroProps) {
   return (
     <section className="block-hero if-first-no-space relative overflow-hidden">
+      {/* Ambient warm lounge glow behind the marquee and hero pill */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_62%_50%_at_50%_54%,rgb(200_166_106_/_0.18),transparent_70%),radial-gradient(ellipse_80%_40%_at_50%_100%,rgb(212_137_92_/_0.12),transparent_72%)]"
+      />
       <div className="absolute inset-0 flex items-center justify-center">
         <CinemaTitle
           className="-rotate-[32deg] md:-rotate-[8deg]"
@@ -114,25 +124,44 @@ export function Hero({
           sizeClassName="text-9xl! md:text-10xl!"
         />
       </div>
-      <div className="hero-grid relative grid min-h-screen items-center py-24">
-        <div className="col-span-12 md:col-span-8 md:col-start-3 lg:col-span-10 lg:col-start-2 xl:col-span-8 xl:col-start-3">
-          <h1 className="sr-only">{title}</h1>
-          <picture className="img-wrapper relative block overflow-hidden rounded-full pb-[60%] transition-[scale] delay-1000 duration-750 after:absolute after:top-0 after:left-0 after:h-full after:w-full after:bg-cream after:transition-opacity after:delay-1000 after:duration-750">
-            <Image
-              src={image.src}
-              width={image.width}
-              height={image.height}
-              alt={image.alt ?? ""}
-              priority
-              sizes="(min-width: 1280px) 66vw, (min-width: 768px) 84vw, 100vw"
-              className={cn(
-                "absolute h-full! w-full rounded-full object-cover",
-                imageClassName,
-              )}
-            />
-          </picture>
-        </div>
+      {/* Volumetric rising shisha smoke & glowing embers */}
+      <HeroSmoke className="z-[1] opacity-95" />
+      <div className="hero-grid relative z-[2] grid min-h-screen items-center">
+        <h1 className="sr-only">{title}</h1>
+        {shisha3D ? (
+          <div className="col-span-12 flex h-[min(100svh,58rem)] min-h-[38rem] w-full items-center justify-center pt-16 pb-8">
+            <HeroShisha3D />
+          </div>
+        ) : (
+          image && (
+            <div className="col-span-12 py-24 md:col-span-8 md:col-start-3 lg:col-span-10 lg:col-start-2 xl:col-span-8 xl:col-start-3">
+              <picture className="img-wrapper relative block overflow-hidden rounded-full pb-[60%] shadow-[0_32px_90px_-24px_rgb(0_0_0_/_0.92),0_0_96px_-22px_rgb(200_166_106_/_0.34)] ring-1 ring-gold/40 transition-[scale] delay-1000 duration-750 after:pointer-events-none after:absolute after:top-0 after:left-0 after:z-[4] after:h-full after:w-full after:bg-cream after:transition-opacity after:delay-1000 after:duration-750">
+                <Image
+                  src={image.src}
+                  width={image.width}
+                  height={image.height}
+                  alt={image.alt ?? ""}
+                  priority
+                  sizes="(min-width: 1280px) 66vw, (min-width: 768px) 84vw, 100vw"
+                  className={cn(
+                    "absolute h-full! w-full rounded-full object-cover",
+                    imageClassName,
+                  )}
+                />
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 z-[1] rounded-full bg-[radial-gradient(ellipse_at_center,transparent_48%,rgb(14_16_19_/_0.58)_100%)]"
+                />
+              </picture>
+            </div>
+          )
+        )}
       </div>
+      {/* Soft bottom slate blend so smoke dissolves cleanly into the next section */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-[3] h-32 bg-gradient-to-t from-paper via-paper/55 to-transparent"
+      />
     </section>
   );
 }

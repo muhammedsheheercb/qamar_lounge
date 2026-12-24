@@ -30,6 +30,12 @@ export const OWN_PHOTOS = {
  * and shown on /credits. These are illustrative, not photos taken at Qamar.
  */
 export const PHOTOS = {
+  heroLoungeBackdrop: {
+    src: "/images/photos/hero-lounge-backdrop.jpg",
+    width: 1344,
+    height: 756,
+    alt: "Moody candlelit Qamar Lounge arches with warm golden lanterns and dark marble stage",
+  },
   heroPlatter: {
     src: "/images/photos/hero-platter.jpg",
     width: 1344,

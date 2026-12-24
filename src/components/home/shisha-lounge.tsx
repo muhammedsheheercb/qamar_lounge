@@ -15,7 +15,7 @@ export function ShishaLounge() {
       <div className="scheme-olive apply-py border-y border-gold/30 bg-paper">
         <div className="container relative grid lg:static lg:items-center">
           <div className="col-span-12 w-64 justify-self-center md:w-80 md:max-w-xl lg:relative lg:col-span-5 lg:col-start-1 lg:w-full lg:max-w-xl lg:self-auto xl:col-start-2">
-            <MobileScene text={"Shisha\nlounge"} color="#56633f">
+            <MobileScene text={"Shisha\nlounge"} color="#2c3138">
               <Shisha3D />
             </MobileScene>
           </div>

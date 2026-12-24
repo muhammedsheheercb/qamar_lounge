@@ -14,7 +14,6 @@ import { ShishaLounge } from "@/components/home/shisha-lounge";
 import { SiteShell } from "@/components/layout/site-shell";
 import { TextClipReveal } from "@/components/motion/text-clip-reveal";
 import { Hero, HeroLoader } from "@/components/shared/hero";
-import { PHOTOS } from "@/lib/brand";
 import { dishImage } from "@/lib/dish-image";
 import { findItem, formatPrice } from "@/lib/menu-data";
 import { ROUTES } from "@/lib/routes";
@@ -52,8 +51,7 @@ export default function HomePage() {
         primary="Qamar"
         secondary="Lounge"
         title="Qamar Lounge — Lebanese food, drinks and shisha in Colindale, London"
-        image={PHOTOS.heroPlatter}
-        imageClassName="object-[52%_50%]"
+        shisha3D
       />
       <section className="overflow-hidden">
         <div className="container grid text-center">

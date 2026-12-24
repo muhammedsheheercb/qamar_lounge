@@ -2,9 +2,9 @@
 
 /*
  * Qamar Lounge theme. Layout, spacing and type scale are unchanged; the palette
- * is a warm Lebanese Mediterranean light theme: ivory and cream surfaces,
- * charcoal text, olive actions, terracotta highlights and muted-gold detail.
- * `.scheme-olive` re-points the same tokens for deep-olive feature sections.
+ * matches the dark textured slate & brushed-gold identity of `slate-crest.jpg`:
+ * charcoal-slate surfaces, warm ivory text, antique-gold accents and subtle
+ * ember highlights. `.scheme-olive` deepens the slate for feature bands.
  */
 @theme {
   --color-*: initial;
@@ -12,25 +12,25 @@
   --color-current: currentColor;
   --color-white: rgb(255 255 255);
   --color-black: rgb(0 0 0);
-  /* Surfaces (Lebanese Mediterranean light palette) */
-  --color-paper: #faf7f0;
-  --color-cream: #f3ebdd;
-  --color-sand: #e8d8c3;
-  --color-card: #fffdf8;
+  /* Surfaces (Dark textured slate matching slate-crest.jpg) */
+  --color-paper: #14171a;
+  --color-cream: #1b1f24;
+  --color-sand: #242a30;
+  --color-card: #1d2228;
   /* Text */
-  --color-ink: #292820;
-  --color-ink-soft: #57533f;
-  --color-muted: #8a8270;
-  /* Accents: olive for actions, terracotta for highlights, gold for detail */
-  --color-olive: #65734b;
-  --color-olive-deep: #3f4a32;
-  --color-terracotta: #b86f4b;
-  --color-terracotta-deep: #96512f;
-  --color-gold: #c5a46d;
-  --color-gold-light: #e4cb92;
+  --color-ink: #f2ebe0;
+  --color-ink-soft: #c4bbae;
+  --color-muted: #8a8478;
+  /* Accents: brushed gold for actions & headings, warm amber for highlights */
+  --color-olive: #d4b274;
+  --color-olive-deep: #e8cc96;
+  --color-terracotta: #d4895c;
+  --color-terracotta-deep: #b56a3f;
+  --color-gold: #c8a66a;
+  --color-gold-light: #ebd39f;
   /* Hairlines and form errors */
-  --color-line: #dfcfb2;
-  --color-danger: #a63d27;
+  --color-line: rgb(200 166 106 / 0.24);
+  --color-danger: #e06c53;
 
   --font-*: initial;
   --font-sans: var(--font-barlow), sans-serif;
@@ -74,6 +74,28 @@
       transform: translateX(1rem);
     }
   }
+
+  @keyframes hero-aura-pulse {
+    0%,
+    100% {
+      opacity: 0.72;
+      transform: translate(-50%, -50%) scale(0.96);
+    }
+    50% {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1.06);
+    }
+  }
+
+  @keyframes hero-backdrop-drift {
+    0%,
+    100% {
+      transform: scale(1.03) translateY(0%);
+    }
+    50% {
+      transform: scale(1.08) translateY(-1.2%);
+    }
+  }
 }
 
 @utility container {
@@ -114,40 +136,41 @@
   border: 1px solid var(--color-line);
 }
 
-/* Deep-olive feature sections: same utilities, inverted tokens. */
+/* Deep-obsidian slate feature sections: subtle tonal contrast. */
 @utility scheme-olive {
-  --color-paper: #3f4a32;
-  --color-cream: #374129;
-  --color-card: #4a563b;
-  --color-sand: #56633f;
-  --color-ink: #faf7f0;
-  --color-ink-soft: #e3d8c2;
-  --color-muted: #b9b29c;
-  --color-olive: #d9bd86;
-  --color-olive-deep: #f0dcb2;
-  --color-terracotta: #e3a07a;
-  --color-line: rgb(197 164 109 / 0.35);
+  --color-paper: #0e1013;
+  --color-cream: #14171c;
+  --color-card: #191d23;
+  --color-sand: #22272f;
+  --color-ink: #f4eee4;
+  --color-ink-soft: #c9c0b2;
+  --color-muted: #8c867a;
+  --color-olive: #d9b87a;
+  --color-olive-deep: #eed49e;
+  --color-terracotta: #de9367;
+  --color-line: rgb(200 166 106 / 0.28);
   color: var(--color-ink);
 }
 
-/* Gold crest on a deep-olive seal: keeps the metallic mark legible on ivory. */
+/* Gold crest on a smoked-slate medallion matching slate-crest.jpg. */
 @utility crest-seal {
   border-radius: 9999px;
   padding: 9%;
   background: radial-gradient(
-    circle at 40% 35%,
-    #56633f 0%,
-    #3f4a32 60%,
-    #323b27 100%
+    circle at 38% 32%,
+    #262b32 0%,
+    #16191e 62%,
+    #0d0f12 100%
   );
   box-shadow:
-    0 0 0 1px rgb(197 164 109 / 0.55),
-    0 10px 24px -12px rgb(41 40 32 / 0.55);
+    0 0 0 1px rgb(200 166 106 / 0.45),
+    0 10px 26px -10px rgb(0 0 0 / 0.75),
+    inset 0 1px 1px rgb(235 211 159 / 0.14);
 }
 
-/* Faint eight-point-star lattice (Levantine tile motif) for cream panels. */
+/* Faint eight-point-star lattice (Levantine tile motif) for slate panels. */
 @utility pattern-star {
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'><g fill='none' stroke='%23c5a46d' stroke-opacity='0.28' stroke-width='0.8'><rect x='22' y='22' width='20' height='20'/><rect x='22' y='22' width='20' height='20' transform='rotate(45 32 32)'/><circle cx='32' cy='32' r='3'/><path d='M0 0l8 8M64 0l-8 8M0 64l8-8M64 64l-8-8'/></g></svg>");
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'><g fill='none' stroke='%23c8a66a' stroke-opacity='0.14' stroke-width='0.8'><rect x='22' y='22' width='20' height='20'/><rect x='22' y='22' width='20' height='20' transform='rotate(45 32 32)'/><circle cx='32' cy='32' r='3'/><path d='M0 0l8 8M64 0l-8 8M0 64l8-8M64 64l-8-8'/></g></svg>");
   background-size: 64px 64px;
 }
 
@@ -178,6 +201,17 @@
     -webkit-font-smoothing: antialiased;
     color: var(--color-ink);
     background-color: var(--color-paper);
+  }
+
+  body {
+    background-image:
+      radial-gradient(
+        ellipse 80% 55% at 50% 0%,
+        rgb(44 49 56 / 0.42),
+        transparent 70%
+      ),
+      url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='220' height='220' filter='url(%23n)' opacity='0.055'/></svg>");
+    background-attachment: fixed;
   }
 
   html {
@@ -265,13 +299,13 @@
     background-color: var(--color-olive);
     border-color: var(--color-olive);
     border-radius: 0.5rem;
-    color: var(--color-paper);
-    box-shadow: 0 10px 24px -14px rgb(63 74 50 / 0.7);
+    color: #111316;
+    box-shadow: 0 10px 26px -12px rgb(200 166 106 / 0.45);
   }
   .btn-primary:hover {
     background-color: var(--color-olive-deep);
     border-color: var(--color-olive-deep);
-    box-shadow: 0 14px 28px -14px rgb(63 74 50 / 0.8);
+    box-shadow: 0 14px 30px -12px rgb(232 204 150 / 0.55);
   }
   .btn-primary:active,
   .btn-light:active,
@@ -286,7 +320,7 @@
   .btn-light:hover {
     background-color: var(--color-olive);
     border-color: var(--color-olive);
-    color: var(--color-paper);
+    color: #111316;
   }
   .btn-outline-light {
     border-color: var(--color-line);
@@ -297,7 +331,7 @@
   .btn-outline-light.active {
     background-color: var(--color-olive);
     border-color: var(--color-olive);
-    color: var(--color-paper);
+    color: #111316;
   }
   .btn-icon {
     position: relative;
@@ -441,7 +475,7 @@ h6 {
 }
 
 /* ------------------------------------------------------------------ */
-/* Header (menu) states — ported from the reference                   */
+/* Header (menu) states                                                */
 /* ------------------------------------------------------------------ */
 html.menu-open {
   overflow: hidden;
@@ -450,7 +484,7 @@ html.menu-open .menu .logo .logo-mark {
   transition-property: none;
 }
 html:not(.menu-open) #app .menu:not(.out):not(.stuck) {
-  translate: 0 -101%;
+  translate: 0 -115%;
 }
 html:not(.menu-open) #app .menu.out,
 html:not(.menu-open) #app .menu.stuck:not(.in) {
@@ -459,95 +493,27 @@ html:not(.menu-open) #app .menu.stuck:not(.in) {
 html:not(.menu-open) #app .menu.stuck {
   background-color: transparent !important;
   border-color: transparent !important;
+  background-image: linear-gradient(
+    to bottom,
+    rgb(14 16 19 / 0.72) 0%,
+    rgb(14 16 19 / 0.28) 60%,
+    transparent 100%
+  );
 }
 html:not(.menu-open) #app .menu.in,
 html:not(.menu-open) #app .menu.out {
   position: fixed;
-  background-color: rgb(250 247 240 / 0.9);
-  -webkit-backdrop-filter: blur(14px);
-  backdrop-filter: blur(14px);
+  background-color: rgb(16 19 23 / 0.86);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  backdrop-filter: blur(18px) saturate(140%);
   border-bottom-width: 1px;
   border-color: transparent;
+  box-shadow: 0 12px 34px -14px rgb(0 0 0 / 0.72);
   transition: translate 0.5s cubic-bezier(0.4, 0, 0.2, 1);
 }
 html:not(.menu-open) #app .menu.out {
   border-bottom-width: 1px;
-  border-color: var(--color-line) !important;
-}
-html:not(.menu-open) #app .menu.in .menu-item > a,
-html:not(.menu-open) #app .menu.out .menu-item > a {
-  margin-block: 0.5rem;
-}
-html:not(.menu-open) #app .menu.in .toggle div,
-html:not(.menu-open) #app .menu.out .toggle div {
-  background-color: var(--color-olive);
-}
-
-@media (width < 1280px) {
-  html:not(.menu-open) .menu.in,
-  html:not(.menu-open) .menu.out {
-    padding-block: 0.5rem;
-  }
-  html:not(.menu-open) .menu .menu-items {
-    max-height: 0;
-    opacity: 0;
-    padding-bottom: 0;
-    pointer-events: none;
-  }
-  html.menu-open .logo,
-  html.menu-open .menu {
-    color: var(--color-ink);
-  }
-  html.menu-open .menu {
-    position: fixed;
-    height: 100vh;
-  }
-  html.menu-open .menu .mobile-background {
-    min-height: 100vh;
-    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
-  }
-  html.menu-open .menu-items {
-    height: auto;
-    max-height: calc(100vh - 8rem);
-    opacity: 1;
-    overflow: scroll;
-    pointer-events: auto;
-  }
-  html.menu-open .menu-items .menu-item > a {
-    color: var(--color-ink);
-  }
-  html.menu-open .menu-items,
-  html.menu-open .partial-socials {
-    opacity: 1;
-    visibility: visible;
-    transition: opacity 0.5s cubic-bezier(0.4, 0, 0.2, 1) 0.25s;
-  }
-  html.menu-open footer,
-  html.menu-open main {
-    translate: 0 100vh;
-    transition: translate 0.75s cubic-bezier(0.4, 0, 0.2, 1);
-  }
-  html.menu-open main {
-    overflow: hidden;
-  }
-  html.menu-open .toggle .bottom,
-  html.menu-open .toggle .top {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    margin-top: 0;
-    transform-origin: 0 0;
-  }
-  html.menu-open .toggle .top {
-    transform: rotate(-45deg) translate(-50%, -50%);
-  }
-  html.menu-open .toggle .bottom {
-    transform: rotate(45deg) translate(-50%, -50%);
-  }
-  html.menu-open .toggle .extra {
-    opacity: 0;
-    translate: 100% 0;
-  }
+  border-color: rgb(200 166 106 / 0.26) !important;
 }
 
 /* ------------------------------------------------------------------ */
@@ -707,6 +673,21 @@ html:has(.hero-animation-enabled:not(.enable-scroll)) {
   display: none;
 }
 
+.hero-shisha-aura {
+  animation: hero-aura-pulse 6.5s ease-in-out infinite;
+}
+
+.hero-animation-finished .hero-backdrop-drift {
+  animation: hero-backdrop-drift 18s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-shisha-aura,
+  .hero-animation-finished .hero-backdrop-drift {
+    animation: none;
+  }
+}
+
 /* Header item entrance timings */
 .menu .toggle-wrap {
   transition: translate 1s cubic-bezier(0.4, 0, 0.2, 1) 2.6s;
@@ -769,7 +750,7 @@ html:has(.hero-animation-enabled:not(.enable-scroll)) {
 .wpcf7 input:not([type]),
 .wpcf7 select,
 .wpcf7 textarea {
-  color-scheme: light;
+  color-scheme: dark;
   width: 100%;
   border-width: 1px;
   border-color: var(--color-line);
@@ -788,7 +769,7 @@ html:has(.hero-animation-enabled:not(.enable-scroll)) {
 .wpcf7 input:not([type]):focus,
 .wpcf7 select:focus,
 .wpcf7 textarea:focus {
-  outline-color: rgb(101 115 75 / 0.45);
+  outline-color: rgb(212 178 116 / 0.45);
 }
 /* iOS Safari: native date/time fields ignore width, centre their value and
    collapse when empty unless told otherwise. */
@@ -933,7 +914,7 @@ html.lenis body {
   border-top-left-radius: 0;
   border-top-right-radius: 0;
   border-top-color: transparent;
-  background-color: rgb(243 235 221 / 0.97);
+  background-color: rgb(20 23 26 / 0.95);
 }
 
 @media (prefers-reduced-motion: reduce) {

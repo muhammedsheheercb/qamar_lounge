@@ -484,7 +484,10 @@ export class BaklavaScene {
 
   /** Move in close on the whole piece, and back out as it comes apart. */
   private frame() {
-    const d = this.far * (0.76 + 0.24 * smooth(0, 0.8, this.shown.split));
+    const splitEase = smooth(0, 0.8, this.shown.split);
+    const closeFactor = this.width < 640 ? 0.6 : 0.76;
+    const openFactor = this.width < 640 ? 1.06 : 1;
+    const d = this.far * (closeFactor + (openFactor - closeFactor) * splitEase);
     this.camera.position.set(0, d * 0.42, d);
     this.camera.lookAt(0, 0, 0);
   }
