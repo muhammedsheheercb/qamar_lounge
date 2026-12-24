@@ -21,15 +21,15 @@
   --color-ink: #f2ebe0;
   --color-ink-soft: #c4bbae;
   --color-muted: #8a8478;
-  /* Accents: brushed gold for actions & headings, warm amber for highlights */
-  --color-olive: #d4b274;
-  --color-olive-deep: #e8cc96;
-  --color-terracotta: #d4895c;
-  --color-terracotta-deep: #b56a3f;
-  --color-gold: #c8a66a;
-  --color-gold-light: #ebd39f;
+  /* Accents: true Qamar antique metallic gold (warm bronze-champagne, no yellow cast) */
+  --color-olive: #c29b61;
+  --color-olive-deep: #dfc498;
+  --color-terracotta: #c77e52;
+  --color-terracotta-deep: #a35e36;
+  --color-gold: #b38b52;
+  --color-gold-light: #e2c99e;
   /* Hairlines and form errors */
-  --color-line: rgb(200 166 106 / 0.24);
+  --color-line: rgb(194 155 97 / 0.28);
   --color-danger: #e06c53;
 
   --font-*: initial;
@@ -145,10 +145,10 @@
   --color-ink: #f4eee4;
   --color-ink-soft: #c9c0b2;
   --color-muted: #8c867a;
-  --color-olive: #d9b87a;
-  --color-olive-deep: #eed49e;
-  --color-terracotta: #de9367;
-  --color-line: rgb(200 166 106 / 0.28);
+  --color-olive: #c69f64;
+  --color-olive-deep: #e2c99e;
+  --color-terracotta: #cf8659;
+  --color-line: rgb(194 155 97 / 0.3);
   color: var(--color-ink);
 }
 
@@ -297,15 +297,30 @@
   }
   .btn-primary {
     background-color: var(--color-olive);
-    border-color: var(--color-olive);
+    background-image: linear-gradient(
+      180deg,
+      #dfc498 0%,
+      #be965a 48%,
+      #8e6b3a 100%
+    );
+    border-color: #d2b17c;
     border-radius: 0.5rem;
-    color: #111316;
-    box-shadow: 0 10px 26px -12px rgb(200 166 106 / 0.45);
+    color: #0e1013;
+    box-shadow:
+      inset 0 1px 0 rgb(255 243 220 / 0.38),
+      0 12px 28px -12px rgb(179 139 82 / 0.52);
   }
   .btn-primary:hover {
-    background-color: var(--color-olive-deep);
-    border-color: var(--color-olive-deep);
-    box-shadow: 0 14px 30px -12px rgb(232 204 150 / 0.55);
+    background-image: linear-gradient(
+      180deg,
+      #ead3ab 0%,
+      #caa266 48%,
+      #9d7843 100%
+    );
+    border-color: #e2c99e;
+    box-shadow:
+      inset 0 1px 0 rgb(255 247 230 / 0.5),
+      0 16px 32px -12px rgb(223 196 152 / 0.58);
   }
   .btn-primary:active,
   .btn-light:active,
@@ -472,6 +487,30 @@ h5 {
 .h6,
 h6 {
   font-size: 1.375rem;
+}
+
+/* Qamar antique metallic gold foil sheen for display & major gold headings */
+.text-gold-foil,
+[class*="display-"].text-olive:not(.text-clip-reveal),
+[class*="display-"] .text-olive,
+.text-clip-reveal.text-olive > span > span,
+.font-display.text-olive,
+.font-display .text-olive,
+.h1.text-olive,
+.h2.text-olive,
+h1.text-olive,
+h2.text-olive {
+  background-image: linear-gradient(
+    180deg,
+    #e5cca0 0%,
+    #c69f64 38%,
+    #9f7b46 72%,
+    #7e5e31 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
 }
 
 /* ------------------------------------------------------------------ */

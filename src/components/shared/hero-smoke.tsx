@@ -120,11 +120,18 @@ export function HeroSmoke({ className }: { className?: string }) {
 
       const life = 7.5 + Math.random() * 6.5;
       const age = randomProgress ? Math.random() * life : 0;
-      const baseRadius =
-        Math.min(width, height) * (0.13 + Math.random() * 0.11);
-      const maxRadius = baseRadius * (2.2 + Math.random() * 1.1);
-      const vy = -(height / life) * (0.85 + Math.random() * 0.4);
-      const y = height + baseRadius * 0.35 + vy * age;
+      const mobile = width < 768;
+      const baseRadius = mobile
+        ? Math.max(width * 0.32, 125) * (0.85 + Math.random() * 0.45)
+        : Math.min(width, height) * (0.14 + Math.random() * 0.11);
+      const maxRadius =
+        baseRadius *
+        (mobile ? 1.85 + Math.random() * 0.75 : 2.2 + Math.random() * 1.1);
+      const vy =
+        -(Math.min(height, 950) / life) * (0.75 + Math.random() * 0.35);
+      const y = randomProgress
+        ? Math.random() * (height + baseRadius)
+        : height + baseRadius * 0.35;
 
       return {
         x: originX + (Math.random() - 0.5) * 40,
@@ -134,13 +141,15 @@ export function HeroSmoke({ className }: { className?: string }) {
         radius: baseRadius + (maxRadius - baseRadius) * (age / life),
         maxRadius,
         alpha: 0,
-        maxAlpha: 0.28 + Math.random() * 0.24,
+        maxAlpha: mobile
+          ? 0.46 + Math.random() * 0.24
+          : 0.3 + Math.random() * 0.24,
         age,
         life,
         angle: Math.random() * Math.PI * 2,
         spin: (Math.random() - 0.5) * 0.16,
         phase: Math.random() * Math.PI * 2,
-        warm: Math.random() < 0.36,
+        warm: Math.random() < 0.42,
       };
     };
 
@@ -170,8 +179,9 @@ export function HeroSmoke({ className }: { className?: string }) {
       canvas.height = Math.round(height * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-      const puffCount = width < 768 ? 22 : 36;
-      const emberCount = width < 768 ? 14 : 26;
+      const heightFactor = Math.max(1, Math.min(2.2, height / 680));
+      const puffCount = Math.round((width < 768 ? 28 : 36) * heightFactor);
+      const emberCount = Math.round((width < 768 ? 18 : 26) * heightFactor);
       puffs.length = 0;
       embers.length = 0;
       for (let i = 0; i < puffCount; i++) puffs.push(spawnPuff(true));

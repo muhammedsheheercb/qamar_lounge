@@ -279,30 +279,30 @@ export function Header() {
         )}
       />
 
-      {/* Left slide-out luxury sidebar drawer */}
+      {/* Left slide-out standard luxury sidebar drawer */}
       <aside
         id="qamar-sidebar-drawer"
         aria-label="Site navigation"
         aria-hidden={!open}
         className={cn(
-          "fixed top-0 left-0 z-[80] flex h-dvh w-full max-w-[24rem] flex-col justify-between border-r border-gold/25 bg-[#121519]/96 px-7 py-7 text-ink shadow-[24px_0_64px_-16px_rgba(0,0,0,0.85)] backdrop-blur-xl transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] sm:px-9 sm:py-8",
+          "fixed top-0 left-0 z-[80] flex h-dvh w-[86vw] max-w-[22rem] flex-col justify-between border-r border-gold/25 bg-[#101317]/98 px-6 py-6 text-ink shadow-[24px_0_64px_-16px_rgba(0,0,0,0.88)] backdrop-blur-xl transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] sm:px-8 sm:py-7",
           open ? "translate-x-0" : "-translate-x-full",
         )}
       >
         <div>
-          {/* Sidebar top bar: brand mark + close button */}
-          <div className="flex items-center justify-between border-b border-gold/20 pb-6">
+          {/* Sidebar header */}
+          <div className="flex items-center justify-between border-b border-gold/20 pb-5">
             <Link
               href={ROUTES.home}
               onClick={close}
-              className="flex items-center gap-3.5"
+              className="flex items-center gap-3"
             >
-              <Logo className="w-10" sizes="40px" />
+              <Logo className="w-9" sizes="36px" />
               <div className="flex flex-col">
-                <span className="font-heading text-2xl tracking-[0.16em] text-olive uppercase leading-none">
+                <span className="font-heading text-xl tracking-[0.16em] text-olive uppercase leading-none">
                   {SITE.name}
                 </span>
-                <span className="mt-1 text-[11px] tracking-[0.22em] text-ink-soft/80 uppercase">
+                <span className="mt-1 text-[10px] tracking-[0.22em] text-ink-soft/75 uppercase">
                   {SITE.tagline}
                 </span>
               </div>
@@ -311,7 +311,7 @@ export function Header() {
               type="button"
               onClick={close}
               aria-label="Close navigation menu"
-              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-gold/30 text-ink/80 transition-colors duration-200 hover:border-gold hover:bg-gold/15 hover:text-olive"
+              className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-gold/25 text-ink/80 transition-colors duration-200 hover:border-gold hover:bg-gold/10 hover:text-olive"
             >
               <svg
                 viewBox="0 0 24 24"
@@ -327,10 +327,10 @@ export function Header() {
             </button>
           </div>
 
-          {/* Primary navigation links (including Home) */}
-          <nav aria-label="Sidebar navigation" className="mt-8">
-            <ul className="flex flex-col gap-2">
-              {SIDEBAR_ITEMS.map((item) => {
+          {/* Standard editorial navigation links */}
+          <nav aria-label="Sidebar navigation" className="mt-4">
+            <ul className="divide-y divide-gold/15">
+              {SIDEBAR_ITEMS.map((item, idx) => {
                 const isActive =
                   item.href === ROUTES.home
                     ? pathname === ROUTES.home
@@ -342,29 +342,28 @@ export function Header() {
                       onClick={close}
                       aria-current={isActive ? "page" : undefined}
                       className={cn(
-                        "group flex items-center justify-between rounded-xl px-4 py-3.5 transition-all duration-300",
+                        "group flex items-center justify-between py-4 transition-colors duration-200",
                         isActive
-                          ? "border border-gold/35 bg-gold/12 text-olive"
-                          : "border border-transparent text-ink/90 hover:border-gold/20 hover:bg-card/70 hover:text-olive",
+                          ? "text-olive"
+                          : "text-ink/90 hover:text-olive",
                       )}
                     >
-                      <div>
-                        <div className="flex items-center gap-2.5 font-heading text-3xl tracking-[0.1em] uppercase leading-none">
-                          {isActive && (
-                            <span
-                              aria-hidden="true"
-                              className="h-1.5 w-1.5 rotate-45 bg-olive"
-                            />
-                          )}
-                          <span>{item.label}</span>
-                        </div>
-                        <p className="mt-1.5 text-xs tracking-wide text-ink-soft/75">
-                          {item.subtitle}
-                        </p>
-                      </div>
+                      <span className="flex items-baseline gap-3.5">
+                        <span className="font-heading text-sm tracking-[0.16em] text-gold/65">
+                          0{idx + 1}
+                        </span>
+                        <span className="font-heading text-2xl tracking-[0.12em] uppercase leading-none">
+                          {item.label}
+                        </span>
+                      </span>
                       <span
                         aria-hidden="true"
-                        className="text-gold/60 transition-transform duration-300 group-hover:translate-x-1 group-hover:text-olive"
+                        className={cn(
+                          "text-sm transition-transform duration-200 group-hover:translate-x-1",
+                          isActive
+                            ? "text-olive"
+                            : "text-gold/45 group-hover:text-olive",
+                        )}
                       >
                         →
                       </span>
@@ -374,25 +373,35 @@ export function Header() {
               })}
             </ul>
           </nav>
+
+          {/* Primary quick CTA */}
+          <div className="mt-6">
+            <Link
+              href={ROUTES.menu}
+              onClick={close}
+              className="btn btn-primary w-full py-3.5 text-center text-base"
+            >
+              View Full Menu
+            </Link>
+          </div>
         </div>
 
-        {/* Sidebar footer: lounge location, email & quick directions */}
-        <div className="border-t border-gold/20 pt-6">
-          <div className="flex items-center gap-2 text-xs tracking-[0.2em] text-olive uppercase">
-            <ContactIcon className="h-3.5 w-3.5" />
-            <span>Colindale, London · NW9 5WU</span>
-          </div>
-          <address className="mt-3 text-sm text-ink-soft not-italic leading-relaxed">
+        {/* Sidebar footer */}
+        <div className="border-t border-gold/20 pt-5">
+          <p className="text-[11px] tracking-[0.22em] text-olive uppercase">
+            Colindale, London
+          </p>
+          <address className="mt-2 text-xs text-ink-soft not-italic leading-relaxed">
             {ADDRESS_LINE}
           </address>
-          <div className="mt-4 flex flex-wrap items-center gap-4 text-sm">
+          <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs">
             <a
               href={MAPS.directions}
               target="_blank"
               rel="noopener noreferrer"
               className="text-olive underline decoration-gold/45 underline-offset-4 transition-colors hover:text-gold-light"
             >
-              Get directions
+              Directions
             </a>
             <a
               href={`mailto:${SITE.email}`}

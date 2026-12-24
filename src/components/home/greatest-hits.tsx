@@ -39,7 +39,7 @@ export function GreatestHits() {
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_75%_55%_at_75%_35%,rgb(200_166_106_/_0.14),transparent_68%),radial-gradient(ellipse_65%_50%_at_18%_85%,rgb(212_137_92_/_0.11),transparent_70%)]"
       />
       {/* Volumetric curling shisha smoke & drifting embers */}
-      <HeroSmoke className="z-0 opacity-75" />
+      <HeroSmoke className="z-0 opacity-95" />
       {/* Soft top & bottom atmospheric blends */}
       <div
         aria-hidden="true"
