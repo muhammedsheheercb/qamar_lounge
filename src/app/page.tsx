@@ -47,12 +47,7 @@ export default function HomePage() {
   return (
     <SiteShell variant="home">
       <HeroLoader />
-      <Hero
-        primary="Qamar"
-        secondary="Lounge"
-        title="Qamar Lounge — Lebanese food, drinks and shisha in Colindale, London"
-        shisha3D
-      />
+      <Hero title="Qamar Lounge — Lebanese food, drinks and shisha in Colindale, London" />
       <section className="overflow-hidden">
         <div className="container grid text-center">
           <div className="col-span-10 col-start-2 sm:col-span-6 sm:col-start-4 lg:col-span-4 lg:col-start-5">
