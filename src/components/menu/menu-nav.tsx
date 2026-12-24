@@ -54,10 +54,48 @@ export function MenuNav({
     });
   }, [active]);
 
+  // Pin the bar to the bottom edge of the header while the header is on
+  // screen, or flush to the top edge when it is not, so no strip of the page
+  // ever shows above it. Followed per frame while scrolling, because the
+  // header slides and shrinks as it comes and goes.
+  const navRef = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const nav = navRef.current;
+    if (!nav) return;
+    const header = document.querySelector<HTMLElement>("#app .menu");
+    let raf = 0;
+    let until = 0;
+    const place = () => {
+      const top = header
+        ? Math.max(0, Math.round(header.getBoundingClientRect().bottom))
+        : 0;
+      nav.style.top = `${top}px`;
+      if (nav.getBoundingClientRect().top <= top + 0.5) nav.dataset.stuck = "";
+      else delete nav.dataset.stuck;
+    };
+    const loop = () => {
+      place();
+      raf = performance.now() < until ? requestAnimationFrame(loop) : 0;
+    };
+    const onScroll = () => {
+      until = performance.now() + 700;
+      if (!raf) raf = requestAnimationFrame(loop);
+    };
+    place();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, []);
+
   const activeGroup = categories.find((c) => c.id === active)?.group;
 
   return (
     <nav
+      ref={navRef}
       aria-label="Menu categories"
       className="menu-subnav hairline sticky z-40 mx-2 rounded-xl bg-cream/90 backdrop-blur-md"
     >

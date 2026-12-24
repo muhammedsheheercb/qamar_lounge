@@ -70,13 +70,7 @@ export function Footer() {
             © {SITE.name} · {street}, {area}, {city} {postcode}
           </p>
           <p className="text-base text-ink/70">
-            Please tell us about any allergies before ordering. ·{" "}
-            <Link
-              href={ROUTES.credits}
-              className="underline decoration-gold/50 underline-offset-4 hover:text-ink"
-            >
-              Photo credits
-            </Link>
+            Please tell us about any allergies before ordering.
           </p>
         </div>
       </div>

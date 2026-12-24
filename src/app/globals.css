@@ -920,12 +920,20 @@ html.lenis body {
 }
 
 /* Menu page: sticky category bar sits below the revealed header. */
+/* Category bar: sticks flush to the top edge, or right under the header
+   while it shows (`top` is set by MenuNav), so no page strip shows above. */
 .menu-subnav {
-  top: 0.5rem;
-  transition: top 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  top: 0;
+  transition:
+    margin 0.3s ease,
+    border-radius 0.3s ease;
 }
-html:has(#app .menu.out) .menu-subnav {
-  top: calc(var(--header-out-h, 4rem) + 0.5rem);
+.menu-subnav[data-stuck] {
+  margin-inline: 0;
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+  border-top-color: transparent;
+  background-color: rgb(243 235 221 / 0.97);
 }
 
 @media (prefers-reduced-motion: reduce) {
