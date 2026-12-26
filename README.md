@@ -22,7 +22,7 @@ pnpm lint         # biome check
 
 The inquiry form posts to a Server Action (`src/app/contact/actions.ts`), which validates the input again on the server.
 Set `INQUIRY_WEBHOOK_URL` to an endpoint that forwards inquiries to the lounge inbox (for example a Zapier, Make or Formspree webhook), and each inquiry is POSTed there as JSON.
-Without it, the form offers guests a pre-filled email to `Mt29100108@gmail.com` instead.
+Without it, the form offers guests a pre-filled email to `vaem2111@gmail.com` instead.
 
 ## Theme
 

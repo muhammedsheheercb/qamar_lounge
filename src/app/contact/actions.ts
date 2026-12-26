@@ -1,14 +1,95 @@
 "use server";
 
-import { type InquiryResult, inquirySchema } from "@/lib/inquiry-schema";
+import nodemailer from "nodemailer";
+import {
+  type Inquiry,
+  type InquiryResult,
+  inquirySchema,
+} from "@/lib/inquiry-schema";
+import { SITE } from "@/lib/routes";
+
+function escapeHtml(text: string): string {
+  return text
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&#39;");
+}
+
+function buildPlainText(v: Inquiry): string {
+  return [
+    `New lounge inquiry for ${SITE.name}`,
+    "----------------------------------------",
+    `Name: ${v.name}`,
+    `Email: ${v.email}`,
+    `Party size: ${v.partySize} ${v.partySize === "1" ? "guest" : "guests"}`,
+    `Preferred date: ${v.date}`,
+    `Preferred time: ${v.time}`,
+    `Seating: ${v.seating}`,
+    v.notes ? `Shisha / seating notes: ${v.notes}` : null,
+    v.dietary ? `Dietary / allergy notes: ${v.dietary}` : null,
+  ]
+    .filter(Boolean)
+    .join("\n");
+}
+
+function buildHtml(v: Inquiry): string {
+  const row = (label: string, value: string) => `
+    <tr>
+      <td style="padding:10px 14px;border-bottom:1px solid #2a2f36;color:#c29b61;font-size:13px;text-transform:uppercase;letter-spacing:0.08em;white-space:nowrap;vertical-align:top;">${label}</td>
+      <td style="padding:10px 14px;border-bottom:1px solid #2a2f36;color:#f2ebe0;font-size:15px;line-height:1.5;">${value}</td>
+    </tr>
+  `;
+
+  const rows = [
+    row("Name", escapeHtml(v.name)),
+    row(
+      "Email",
+      `<a href="mailto:${escapeHtml(v.email)}" style="color:#dfc498;text-decoration:underline;">${escapeHtml(v.email)}</a>`,
+    ),
+    row(
+      "Party size",
+      `${escapeHtml(v.partySize)} ${v.partySize === "1" ? "guest" : "guests"}`,
+    ),
+    row("Date & Time", `${escapeHtml(v.date)} at ${escapeHtml(v.time)}`),
+    row("Seating", escapeHtml(v.seating)),
+    v.notes
+      ? row("Shisha / Notes", escapeHtml(v.notes).replaceAll("\n", "<br/>"))
+      : "",
+    v.dietary
+      ? row(
+          "Dietary / Allergies",
+          escapeHtml(v.dietary).replaceAll("\n", "<br/>"),
+        )
+      : "",
+  ].join("");
+
+  return `
+    <div style="background:#0e1013;padding:28px 16px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;">
+      <div style="max-width:580px;margin:0 auto;background:#161a1f;border:1px solid #3a3022;border-radius:14px;overflow:hidden;">
+        <div style="padding:22px 24px;border-bottom:1px solid #2e281d;background:#111418;">
+          <p style="margin:0;color:#c29b61;font-size:11px;letter-spacing:0.24em;text-transform:uppercase;">${SITE.name} · ${SITE.tagline}</p>
+          <h1 style="margin:8px 0 0;color:#f2ebe0;font-size:22px;font-weight:600;">New Lounge Inquiry</h1>
+        </div>
+        <table style="width:100%;border-collapse:collapse;">
+          ${rows}
+        </table>
+        <div style="padding:16px 24px;background:#111418;color:#8a8478;font-size:12px;">
+          Reply directly to this email to respond to ${escapeHtml(v.name)}.
+        </div>
+      </div>
+    </div>
+  `;
+}
 
 /**
  * Lounge & dining inquiry handler. Input is re-validated on the server.
  *
- * Delivery: when INQUIRY_WEBHOOK_URL is set (e.g. a Zapier/Make/Formspree
- * style endpoint that emails the lounge), the inquiry is POSTed there as
- * JSON. Without it, the action reports `delivered: false` and the form offers
- * a pre-filled email to send instead.
+ * Delivery priority:
+ * 1. Gmail SMTP via Nodemailer when `SMTP_USER` and `SMTP_PASS` are configured.
+ * 2. JSON webhook POST when `INQUIRY_WEBHOOK_URL` is configured.
+ * 3. Fallback: returns `delivered: false` so the form offers a pre-filled `mailto:` link.
  */
 export async function submitInquiry(input: unknown): Promise<InquiryResult> {
   const parsed = inquirySchema.safeParse(input);
@@ -22,6 +103,44 @@ export async function submitInquiry(input: unknown): Promise<InquiryResult> {
   if (parsed.data.company) return { ok: true, delivered: true };
 
   const { company: _honeypot, ...inquiry } = parsed.data;
+
+  // 1. Direct Gmail SMTP delivery (Option 2)
+  const smtpUser = process.env.SMTP_USER?.trim();
+  const smtpPass = process.env.SMTP_PASS?.replace(/\s+/g, "");
+  if (smtpUser && smtpPass) {
+    const to = process.env.INQUIRY_TO_EMAIL?.trim() || SITE.email;
+    try {
+      const transporter = nodemailer.createTransport({
+        host: process.env.SMTP_HOST?.trim() || "smtp.gmail.com",
+        port: Number(process.env.SMTP_PORT || 465),
+        secure: (process.env.SMTP_PORT || "465") === "465",
+        auth: {
+          user: smtpUser,
+          pass: smtpPass,
+        },
+      });
+
+      await transporter.sendMail({
+        from: `"${SITE.name} Website" <${smtpUser}>`,
+        to,
+        replyTo: inquiry.email,
+        subject: `Lounge Inquiry — ${inquiry.name} (${inquiry.partySize} guests, ${inquiry.date} ${inquiry.time})`,
+        text: buildPlainText(inquiry),
+        html: buildHtml(inquiry),
+      });
+
+      return { ok: true, delivered: true };
+    } catch (error) {
+      console.error("SMTP inquiry delivery failed:", error);
+      return {
+        ok: false,
+        error:
+          "We couldn’t send your inquiry just now. Please try again, or email us directly.",
+      };
+    }
+  }
+
+  // 2. Optional webhook delivery fallback
   const webhook = process.env.INQUIRY_WEBHOOK_URL;
   if (!webhook) return { ok: true, delivered: false };
 
