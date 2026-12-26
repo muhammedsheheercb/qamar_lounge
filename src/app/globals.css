@@ -726,6 +726,17 @@ html:has(.hero-animation-enabled:not(.enable-scroll)) {
   animation: hero-aura-pulse 6.5s ease-in-out infinite;
 }
 
+/* Hide iOS Safari's native play button overlay on background hero video */
+.hero-video::-webkit-media-controls,
+.hero-video::-webkit-media-controls-panel,
+.hero-video::-webkit-media-controls-play-button,
+.hero-video::-webkit-media-controls-start-playback-button {
+  display: none !important;
+  -webkit-appearance: none !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
 .hero-animation-finished .hero-backdrop-drift {
   animation: hero-backdrop-drift 18s ease-in-out infinite;
 }
