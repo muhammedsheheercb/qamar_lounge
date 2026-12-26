@@ -105,20 +105,31 @@ export async function submitInquiry(input: unknown): Promise<InquiryResult> {
   const { company: _honeypot, ...inquiry } = parsed.data;
 
   // 1. Direct Gmail SMTP delivery (Option 2)
-  const smtpUser = process.env.SMTP_USER?.trim();
-  const smtpPass = process.env.SMTP_PASS?.replace(/\s+/g, "");
+  const cleanEnv = (v?: string) => v?.trim().replace(/^["']|["']$/g, "");
+  const smtpUser = cleanEnv(process.env.SMTP_USER);
+  const smtpPass = cleanEnv(process.env.SMTP_PASS)?.replace(/\s+/g, "");
   if (smtpUser && smtpPass) {
-    const to = process.env.INQUIRY_TO_EMAIL?.trim() || SITE.email;
+    const to = cleanEnv(process.env.INQUIRY_TO_EMAIL) || SITE.email;
+    const customHost = cleanEnv(process.env.SMTP_HOST);
+    const customPort = cleanEnv(process.env.SMTP_PORT);
     try {
-      const transporter = nodemailer.createTransport({
-        host: process.env.SMTP_HOST?.trim() || "smtp.gmail.com",
-        port: Number(process.env.SMTP_PORT || 465),
-        secure: (process.env.SMTP_PORT || "465") === "465",
-        auth: {
-          user: smtpUser,
-          pass: smtpPass,
-        },
-      });
+      const transporter = nodemailer.createTransport(
+        customHost
+          ? {
+              host: customHost,
+              port: Number(customPort || 587),
+              secure: customPort === "465",
+              auth: { user: smtpUser, pass: smtpPass },
+              connectionTimeout: 10_000,
+              socketTimeout: 10_000,
+            }
+          : {
+              service: "gmail",
+              auth: { user: smtpUser, pass: smtpPass },
+              connectionTimeout: 10_000,
+              socketTimeout: 10_000,
+            },
+      );
 
       await transporter.sendMail({
         from: `"${SITE.name} Website" <${smtpUser}>`,
@@ -131,7 +142,18 @@ export async function submitInquiry(input: unknown): Promise<InquiryResult> {
 
       return { ok: true, delivered: true };
     } catch (error) {
-      console.error("SMTP inquiry delivery failed:", error);
+      const err = error as {
+        code?: string;
+        responseCode?: number;
+        response?: string;
+        message?: string;
+      };
+      console.error("SMTP inquiry delivery failed:", {
+        code: err.code,
+        responseCode: err.responseCode,
+        response: err.response,
+        message: err.message,
+      });
       return {
         ok: false,
         error:
