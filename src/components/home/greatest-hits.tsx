@@ -9,9 +9,9 @@ const HITS: { slug: string; label: string }[] = [
   { slug: "mixed-mezze", label: "To share" },
   { slug: "lamb-shawarma-platter", label: "Signature" },
   { slug: "falafel", label: "House favourite" },
-  { slug: "stuffed-vine-leaves", label: "Mezze" },
-  { slug: "kunafa", label: "Sweet finish" },
-  { slug: "baklava", label: "Sweet finish" },
+  { slug: "moutabal", label: "Cold mezze" },
+  { slug: "fattoush-salad", label: "Fresh salad" },
+  { slug: "chicken-burger", label: "From the grill" },
 ];
 
 /** "The Qamar table": signature dishes as an editorial, numbered list. */

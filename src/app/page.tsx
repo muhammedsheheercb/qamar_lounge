@@ -31,10 +31,10 @@ const PLATE_DEFS: Omit<Plate, "name" | "image">[] = [
     pattern: "outline_fill",
     slug: "lamb-shawarma-platter",
   },
-  { text: "Hummus", pattern: "fill_outline", slug: "hummus" },
+  { text: "Moutabal", pattern: "fill_outline", slug: "moutabal" },
   { text: "Falafel", pattern: "fill_outline", slug: "falafel" },
-  { text: "Lamb\nkibbeh", pattern: "outline_fill", slug: "lamb-kibbeh" },
-  { text: "Kunafa", pattern: "fill_outline", slug: "kunafa" },
+  { text: "Chicken\nburger", pattern: "outline_fill", slug: "chicken-burger" },
+  { text: "Fattoush", pattern: "fill_outline", slug: "fattoush-salad" },
 ];
 
 const PLATES: Plate[] = PLATE_DEFS.map((p) => ({

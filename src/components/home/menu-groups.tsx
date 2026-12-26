@@ -15,8 +15,8 @@ const TILE_PHOTOS: Record<string, { src: string; alt: string }> = {
   food: PHOTOS.adanaKebab,
   shisha: PHOTOS.shishaBowl,
   drinks: {
-    src: "/images/fresh-lemon-mint.jpg",
-    alt: "A frozen lemon and mint drink",
+    src: "/images/qamar-shoot/DSC3424115.jpg",
+    alt: "Fresh strawberry mojito with mint and lime paired with mezze at Qamar Lounge",
   },
   desserts: {
     src: "/images/kunafa.jpg",

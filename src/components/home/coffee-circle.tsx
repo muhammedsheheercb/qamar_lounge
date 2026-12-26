@@ -8,12 +8,12 @@ import { power1Out } from "@/lib/ease";
 import { ROUTES } from "@/lib/routes";
 import { createScrub, enterLeaveProgress } from "@/lib/scrub";
 
-const RING_TEXT = "Coffee, karak & something sweet. Yalla!";
+const RING_TEXT = "Shisha, mocktails & mezze. Yalla!";
 
 const LINKS = [
-  { label: "Coffees", href: `${ROUTES.menu}#coffees` },
-  { label: "Teas", href: `${ROUTES.menu}#teas` },
-  { label: "Desserts", href: `${ROUTES.menu}#desserts` },
+  { label: "Mocktails", href: `${ROUTES.menu}#mocktails` },
+  { label: "Shisha", href: `${ROUTES.menu}#shisha-lounge` },
+  { label: "Starters", href: `${ROUTES.menu}#cold-starters` },
 ] as const;
 
 /**
@@ -58,11 +58,11 @@ export function CoffeeCircle() {
                   className="relative aspect-square w-full overflow-hidden rounded-full"
                 >
                   <Image
-                    src={PHOTOS.arabicCoffee.src}
-                    alt={PHOTOS.arabicCoffee.alt}
+                    src={PHOTOS.shishaBowl.src}
+                    alt={PHOTOS.shishaBowl.alt}
                     fill
                     sizes="(min-width: 1024px) 40vw, 80vw"
-                    className="scale-110 object-cover"
+                    className="scale-110 object-cover object-[50%_58%]"
                   />
                 </div>
                 <svg
@@ -94,10 +94,10 @@ export function CoffeeCircle() {
                 </svg>
               </div>
             </div>
-            <h2 className="sr-only">Coffee, tea and desserts</h2>
+            <h2 className="sr-only">Shisha, mocktails and mezze</h2>
             <p className="mt-6 text-center font-heading text-base text-ink-soft uppercase md:mt-10 md:text-lg">
-              Karak, Moroccan mint or a flat-out Dubai chocolate cake —
-              something sweet for every table
+              Signature shisha blends, fresh zero-proof mocktails and warm
+              Lebanese mezze — made for slow evenings at Qamar
             </p>
             <div className="mt-6 flex flex-wrap justify-center gap-2">
               {LINKS.map((l) => (
