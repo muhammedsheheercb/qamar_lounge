@@ -104,7 +104,7 @@ export function MadeForFriendsScene() {
           path.setAttribute("stroke-linecap", "round");
           path.setAttribute("stroke-linejoin", "miter");
           path.setAttribute("stroke-miterlimit", "4");
-          path.setAttribute("stroke", "rgb(184,111,75)");
+          path.setAttribute("stroke", "rgb(212,178,116)");
           path.setAttribute(
             "stroke-width",
             window.innerWidth < 768 ? "2" : "3",

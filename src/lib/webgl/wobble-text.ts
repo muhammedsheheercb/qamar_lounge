@@ -79,8 +79,8 @@ export class WobbleText {
       : window.matchMedia("(prefers-reduced-motion: reduce)");
 
   static colors = {
-    primary: new Color("#65734b"),
-    secondary: new Color("#faf7f0"),
+    primary: new Color("#c29b61"),
+    secondary: new Color("#14171a"),
   };
 
   readonly meshes: Text[] = [];

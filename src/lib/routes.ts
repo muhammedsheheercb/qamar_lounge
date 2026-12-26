@@ -9,7 +9,7 @@ export const ROUTES = {
 export const SITE = {
   name: "Qamar Lounge",
   tagline: "Food • Drinks • Shisha",
-  email: "Mt29100108@gmail.com",
+  email: "info@qamarlounge.co.uk",
   address: {
     street: "2 Charcot Road",
     area: "Colindale",

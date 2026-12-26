@@ -209,7 +209,7 @@ export function BaklavaAnatomy({ price }: { price: string }) {
   return (
     <section
       ref={sectionRef}
-      className="block-anatomy scheme-olive relative h-[420vh] bg-paper"
+      className="block-anatomy scheme-olive relative -mt-14 h-[230vh] bg-paper sm:-mt-10 md:h-[320vh] lg:mt-0 lg:h-[420vh]"
       aria-labelledby="anatomy-title"
     >
       <div className="sticky top-0 h-screen overflow-hidden">
@@ -217,10 +217,10 @@ export function BaklavaAnatomy({ price }: { price: string }) {
           className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_68%_45%,rgb(228_203_146/0.22),transparent_60%)]"
           aria-hidden="true"
         />
-        <div className="container relative grid h-full grid-rows-[minmax(0,1fr)_auto] items-center gap-y-2 pt-20 pb-24 lg:grid-rows-1 lg:py-0">
+        <div className="container relative flex h-full flex-col justify-center gap-y-3 pt-4 pb-12 lg:grid lg:grid-cols-12 lg:grid-rows-1 lg:items-center lg:gap-x-6 lg:gap-y-2 lg:py-0">
           <div
             ref={wrapRef}
-            className="relative col-span-12 h-full max-h-[52vh] w-full lg:order-2 lg:col-span-6 lg:col-start-7 lg:h-[86vh] lg:max-h-none"
+            className="relative h-[40vh] min-h-[17rem] max-h-[24rem] w-full shrink-0 lg:order-2 lg:col-span-6 lg:col-start-7 lg:h-[86vh] lg:max-h-none"
             role="img"
             aria-label={`A 3D piece of baklava coming apart layer by layer; now showing: ${current.title}`}
           >

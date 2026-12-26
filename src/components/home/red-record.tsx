@@ -61,7 +61,7 @@ function VideoCard({
   return (
     <a
       href={href}
-      className={`group relative flex aspect-[9/16] flex-col justify-end overflow-hidden rounded-2xl bg-olive-deep text-paper shadow-[0_24px_48px_-28px_rgb(63_52_32_/_0.55)] ring-1 ring-gold/30 transition-shadow hover:ring-gold ${className ?? ""}`}
+      className={`group relative flex aspect-[9/16] flex-col justify-end overflow-hidden rounded-2xl bg-card text-ink shadow-[0_24px_48px_-28px_rgb(0_0_0_/_0.75)] ring-1 ring-gold/30 transition-shadow hover:ring-gold ${className ?? ""}`}
     >
       <video
         ref={ref}
@@ -87,7 +87,7 @@ function VideoCard({
             </span>
           ))}
         </p>
-        <p className="absolute inset-x-0 bottom-5 font-heading text-sm tracking-[0.2em] text-paper/85 uppercase transition-colors group-hover:text-gold-light">
+        <p className="absolute inset-x-0 bottom-5 font-heading text-sm tracking-[0.2em] text-ink/85 uppercase transition-colors group-hover:text-gold-light">
           {cta} →
         </p>
       </div>
@@ -196,7 +196,10 @@ export function RedRecord() {
           </div>
         </div>
       </div>
-      <div ref={wrapRef} className="relative h-[350vh]">
+      <div
+        ref={wrapRef}
+        className="relative -mt-[24vh] h-[190vh] sm:-mt-[18vh] md:-mt-[12vh] md:h-[260vh] lg:-mt-[8vh] lg:h-[320vh]"
+      >
         <div className="scroll-container sticky top-0 h-screen">
           <div className="h-screen">
             <div className="relative">
@@ -217,7 +220,7 @@ export function RedRecord() {
                       >
                         <div
                           ref={maskRef}
-                          className="circle-mask absolute top-1/2 left-1/2 h-full w-full -translate-x-1/2 -translate-y-1/2 rounded-full border border-gold/30 bg-olive-deep"
+                          className="circle-mask absolute top-1/2 left-1/2 h-full w-full -translate-x-1/2 -translate-y-1/2 rounded-full border border-gold/35 bg-[#0e1013]"
                         />
                         <Image
                           ref={recordRef}

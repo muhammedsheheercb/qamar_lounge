@@ -1,13 +1,9 @@
-import Image from "next/image";
-import { CinemaTitle } from "@/components/motion/cinema-title";
-import { cn } from "@/lib/utils";
+import { Link } from "next-view-transitions";
+import { HeroVideo } from "@/components/shared/hero-video";
+import { ROUTES } from "@/lib/routes";
 
 interface HeroProps {
-  primary: string;
-  secondary: string;
   title: string;
-  image: { src: string; width: number; height: number; alt?: string };
-  imageClassName?: string;
 }
 
 function MaskBorders() {
@@ -97,42 +93,50 @@ export function HeroLoader() {
   );
 }
 
-export function Hero({
-  primary,
-  secondary,
-  title,
-  image,
-  imageClassName,
-}: HeroProps) {
+/**
+ * Full-bleed luxury video hero for Qamar Lounge.
+ */
+export function Hero({ title }: HeroProps) {
   return (
-    <section className="block-hero if-first-no-space relative overflow-hidden">
-      <div className="absolute inset-0 flex items-center justify-center">
-        <CinemaTitle
-          className="-rotate-[32deg] md:-rotate-[8deg]"
-          primary={primary}
-          secondary={secondary}
-          sizeClassName="text-9xl! md:text-10xl!"
-        />
-      </div>
-      <div className="hero-grid relative grid min-h-screen items-center py-24">
-        <div className="col-span-12 md:col-span-8 md:col-start-3 lg:col-span-10 lg:col-start-2 xl:col-span-8 xl:col-start-3">
-          <h1 className="sr-only">{title}</h1>
-          <picture className="img-wrapper relative block overflow-hidden rounded-full pb-[60%] transition-[scale] delay-1000 duration-750 after:absolute after:top-0 after:left-0 after:h-full after:w-full after:bg-cream after:transition-opacity after:delay-1000 after:duration-750">
-            <Image
-              src={image.src}
-              width={image.width}
-              height={image.height}
-              alt={image.alt ?? ""}
-              priority
-              sizes="(min-width: 1280px) 66vw, (min-width: 768px) 84vw, 100vw"
-              className={cn(
-                "absolute h-full! w-full rounded-full object-cover",
-                imageClassName,
-              )}
-            />
-          </picture>
+    <section className="block-hero if-first-no-space relative h-[100svh] min-h-[36rem] w-full overflow-hidden bg-[#0a0b0d]">
+      {/* Full-viewport looping slow-motion shisha smoke video */}
+      <HeroVideo
+        src="/videos/shisha-smoke"
+        className="absolute inset-0 h-full w-full object-cover object-center"
+      />
+
+      {/* Subtle cinematic dark vignettes for navbar & title legibility */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgb(10_12_15_/_0.18)_0%,rgb(10_12_15_/_0.62)_100%)]"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-[#0e1013]/75 to-transparent"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-paper via-paper/55 to-transparent"
+      />
+
+      {/* Minimal centered title & CTA (fades in after the intro crest glides up) */}
+      <div className="hero-grid container relative z-[2] flex h-full flex-col items-center justify-center pt-8 pb-16 text-center">
+        <div className="hero-reveal flex flex-col items-center">
+          <h1 className="font-display text-[clamp(3.2rem,12vw,7.5rem)] leading-[0.86] tracking-[0.04em] text-ink uppercase drop-shadow-[0_12px_36px_rgba(0,0,0,0.85)]">
+            Qamar <span className="text-gold-foil">Lounge</span>
+          </h1>
+          <div className="mt-6">
+            <Link
+              href={ROUTES.menu}
+              className="btn btn-primary btn-icon text-base sm:text-lg"
+            >
+              Explore Menu
+            </Link>
+          </div>
         </div>
       </div>
+
+      <span className="sr-only">{title}</span>
     </section>
   );
 }

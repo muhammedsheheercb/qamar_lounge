@@ -4,57 +4,80 @@ import { usePathname } from "next/navigation";
 import { Link } from "next-view-transitions";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Logo } from "@/components/shared/logo";
-import { ADDRESS_LINE, ROUTES, SITE } from "@/lib/routes";
+import { ADDRESS_LINE, MAPS, ROUTES, SITE } from "@/lib/routes";
 import { cn } from "@/lib/utils";
 
-type NavItem = { label: string; href: string };
+interface SidebarItem {
+  label: string;
+  subtitle: string;
+  href: string;
+}
 
-/** The navbar carries exactly two links either side of the crest. */
-const LEFT: NavItem[] = [{ label: "Menu", href: ROUTES.menu }];
-const RIGHT: NavItem[] = [{ label: "Contact", href: ROUTES.contact }];
+const SIDEBAR_ITEMS: SidebarItem[] = [
+  {
+    label: "Home",
+    subtitle: "Qamar Lounge experience",
+    href: ROUTES.home,
+  },
+  {
+    label: "Menu",
+    subtitle: "Mezze, grills, drinks & desserts",
+    href: ROUTES.menu,
+  },
+  {
+    label: "Shisha Lounge",
+    subtitle: "Signature blends & late evenings",
+    href: `${ROUTES.home}#shisha`,
+  },
+  {
+    label: "Contact",
+    subtitle: "Find us in Colindale & enquiries",
+    href: ROUTES.contact,
+  },
+];
 
-function MenuItem({
-  item,
-  side,
-  onNavigate,
-}: {
-  item: NavItem;
-  side: "left" | "right";
-  onNavigate: () => void;
-}) {
-  const pathname = usePathname();
-  const current = pathname === item.href;
-  const className = cn(
-    "inline-block w-[calc(100%-3rem)] py-4 tracking-[0.04em] transition-colors hover:text-olive xl:my-4 xl:block xl:w-auto",
-    current ? "text-olive" : "text-ink",
-  );
-  const label = (
-    <div className="label relative font-heading text-3xl uppercase leading-[0.9] xl:mt-1 xl:text-2xl">
-      {item.label}
-    </div>
-  );
+function MenuBookIcon({ className }: { className?: string }) {
   return (
-    <div
-      className={cn(
-        "menu-item read-more read-more-mobile group relative flex-col xl:before:absolute xl:before:h-[5.5rem] xl:before:w-full xl:before:content-['']",
-        side === "left" ? "xl:float-right xl:pr-12" : "xl:float-left xl:pl-12",
-      )}
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.6"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      className={className}
     >
-      <Link
-        className={className}
-        href={item.href}
-        onClick={onNavigate}
-        aria-current={current ? "page" : undefined}
-      >
-        {label}
-      </Link>
-    </div>
+      <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20" />
+      <path d="M8 7h8" />
+      <path d="M8 11h5" />
+    </svg>
+  );
+}
+
+function ContactIcon({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.75"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      className={className}
+    >
+      <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92Z" />
+    </svg>
   );
 }
 
 /**
- * Port of HeaderMain.vue: starts "stuck" (absolute, transparent); scrolling
- * down hides it ("in"), scrolling up reveals it fixed ("out").
+ * Editorial luxury navbar inspired by the hanging-arch medallion layout:
+ * - Left: `≡ MENU` drawer trigger + quick `OUR MENU` icon link
+ * - Center: Hanging double-bordered obsidian & brushed-gold crest shield
+ * - Right: Gold clock icon + live lounge status linking to Contact
+ * - Slide-over left sidebar drawer containing Home, Menu, Shisha Lounge & Contact.
  */
 export function Header() {
   const headerRef = useRef<HTMLElement>(null);
@@ -69,6 +92,17 @@ export function Header() {
     document.documentElement.classList.remove("menu-open");
   }, []);
 
+  const openDrawer = useCallback(() => {
+    setOpen(true);
+    document.documentElement.classList.add("menu-open");
+  }, []);
+
+  const toggleMenu = useCallback(() => {
+    if (open) close();
+    else openDrawer();
+  }, [open, close, openDrawer]);
+
+  // Close drawer on route change and reset sticky header state
   // biome-ignore lint/correctness/useExhaustiveDependencies: reset on route change
   useEffect(() => {
     close();
@@ -81,6 +115,17 @@ export function Header() {
     prevY.current = window.scrollY;
   }, [pathname, close]);
 
+  // Close drawer on Escape key
+  useEffect(() => {
+    if (!open) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") close();
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [open, close]);
+
+  // Hide-on-scroll-down / reveal-on-scroll-up sticky header behavior
   useEffect(() => {
     let timer: number | undefined;
     const toggle = () => {
@@ -111,7 +156,6 @@ export function Header() {
       }
       prevY.current = y;
     };
-    // lodash.throttle(fn, 100) — leading + trailing
     const onScroll = () => {
       const now = performance.now();
       const remaining = 100 - (now - lastRun.current);
@@ -133,95 +177,241 @@ export function Header() {
     };
   }, []);
 
-  const toggleMenu = () => {
-    setOpen((o) => !o);
-    document.documentElement.classList.toggle("menu-open");
-  };
-
   return (
-    <header
-      ref={headerRef}
-      className="menu dark stuck absolute top-0 left-0 z-[60] w-full max-w-[100vw] bg-paper py-4 text-ink transition-colors md:py-8 xl:py-0"
-    >
-      <div className="mobile-background absolute top-0 left-0 z-10 min-h-0 w-full bg-cream" />
-      <div className="container relative z-20 grid md:h-full xl:items-center">
-        <div className="col-span-12 xl:col-span-2">
-          <div className="menu-header grid grid-cols-12 items-center xl:hidden">
-            <div className="col-span-6 col-start-4">
-              <Link
-                href={ROUTES.home}
-                className="logo m-auto table w-14 transition-colors md:w-16"
-                onClick={close}
-                aria-label="Qamar Lounge home"
-              >
-                <Logo sizes="64px" seal />
-              </Link>
-            </div>
-            <div className="col-span-3">
-              <button
-                type="button"
-                className="toggle-wrap float-right"
-                onClick={toggleMenu}
-                aria-label={open ? "Close menu" : "Open menu"}
-                aria-expanded={open}
-              >
-                <div className="toggle hairline relative float-right flex h-12 w-12 flex-col items-end justify-center rounded-xl bg-card px-[.85rem]">
-                  <div className="top h-[2px] w-5 rounded-full bg-olive transition" />
-                  <div className="bottom mt-1.5 h-[2px] w-5 rounded-full bg-olive transition" />
-                  <div className="extra mt-1.5 ml-1 h-[2px] w-3 rounded-full bg-olive opacity-100 transition-[opacity,translate]" />
-                </div>
-              </button>
-            </div>
+    <>
+      <header
+        ref={headerRef}
+        className="menu dark stuck absolute top-0 left-0 z-[60] w-full max-w-[100vw] text-ink transition-colors"
+      >
+        <div className="mx-auto flex h-[4rem] w-full max-w-[1600px] items-center justify-between px-4 sm:h-[4.5rem] sm:px-8 lg:h-[5.25rem] lg:px-12">
+          {/* Left cluster: Hamburger MENU button + quick OUR MENU link */}
+          <div className="flex items-center gap-4 sm:gap-8 lg:gap-10">
+            <button
+              type="button"
+              onClick={toggleMenu}
+              aria-label={
+                open ? "Close navigation menu" : "Open navigation menu"
+              }
+              aria-expanded={open}
+              aria-controls="qamar-sidebar-drawer"
+              className="toggle-wrap group inline-flex items-center gap-2.5 py-2 text-ink/90 transition-colors duration-300 hover:text-olive sm:gap-3"
+            >
+              <span className="flex h-5 w-5 flex-col justify-center gap-[5px]">
+                <span className="block h-[1.5px] w-5 rounded-full bg-current transition-transform duration-300 group-hover:translate-x-0.5" />
+                <span className="block h-[1.5px] w-5 rounded-full bg-current transition-opacity duration-300" />
+                <span className="block h-[1.5px] w-3.5 rounded-full bg-current transition-all duration-300 group-hover:w-5" />
+              </span>
+              <span className="font-heading text-base tracking-[0.2em] uppercase leading-none sm:text-xl">
+                Menu
+              </span>
+            </button>
+
+            <Link
+              href={ROUTES.menu}
+              onClick={close}
+              className={cn(
+                "menu-item group hidden items-center gap-2.5 py-2 transition-colors duration-300 hover:text-olive md:inline-flex",
+                pathname === ROUTES.menu ? "text-olive" : "text-ink/85",
+              )}
+            >
+              <span className="flex h-7 w-7 items-center justify-center rounded-full border border-gold/45 bg-gold/15 text-olive transition-colors duration-300 group-hover:border-gold group-hover:bg-gold/25">
+                <MenuBookIcon className="h-3.5 w-3.5" />
+              </span>
+              <span className="font-heading text-lg tracking-[0.18em] uppercase leading-none sm:text-xl">
+                Our Menu
+              </span>
+            </Link>
+          </div>
+
+          {/* Center: Hanging arched obsidian & brushed-gold crest shield */}
+          <div className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2">
+            <Link
+              href={ROUTES.home}
+              onClick={close}
+              aria-label="Qamar Lounge home"
+              className="logo pointer-events-auto group relative flex w-[4.75rem] flex-col items-center justify-end rounded-b-full border-x border-b border-gold/50 bg-[#101317]/95 px-2.5 pt-2 pb-2.5 shadow-[0_18px_38px_-12px_rgba(0,0,0,0.85),0_0_24px_-10px_rgba(200,166,106,0.3)] backdrop-blur-md transition-all duration-300 hover:border-gold hover:shadow-[0_22px_44px_-12px_rgba(0,0,0,0.9),0_0_32px_-8px_rgba(212,178,116,0.45)] sm:w-[6.2rem] sm:px-3.5 sm:pt-3 sm:pb-3.5 lg:w-[7.25rem] lg:px-4 lg:pt-3.5 lg:pb-4"
+            >
+              {/* Double-border inset arch line (signature medallion detail) */}
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-x-[4px] top-0 bottom-[4px] rounded-b-full border-x border-b border-gold/30 transition-colors duration-300 group-hover:border-gold/55"
+              />
+              <Logo
+                className="relative z-[1] w-11 sm:w-14 lg:w-16"
+                sizes="256px"
+              />
+            </Link>
+          </div>
+
+          {/* Right cluster: Gold contact icon + Contact page link */}
+          <div className="flex items-center">
+            <Link
+              href={ROUTES.contact}
+              onClick={close}
+              className={cn(
+                "menu-item group inline-flex items-center gap-2 py-2 transition-colors duration-300 hover:text-olive sm:gap-2.5",
+                pathname === ROUTES.contact ? "text-olive" : "text-ink/85",
+              )}
+            >
+              <span className="flex h-6 w-6 items-center justify-center rounded-full border border-gold/50 bg-gold/15 text-olive transition-colors duration-300 group-hover:border-gold group-hover:bg-gold/25 sm:h-7 sm:w-7">
+                <ContactIcon className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
+              </span>
+              <span className="font-heading text-base tracking-[0.2em] uppercase leading-none sm:text-xl">
+                Contact
+              </span>
+            </Link>
           </div>
         </div>
-        <div className="menu-items col-span-12 translate-y-10 pb-20 md:self-end xl:col-span-10 xl:col-start-2 xl:translate-y-0 xl:self-start xl:pb-0">
-          <nav>
-            <div className="xl:float-right xl:mt-0 xl:flex xl:w-full xl:items-center xl:justify-center">
-              <div className="column-left xl:w-[calc(50%-3rem)]">
-                {LEFT.map((item) => (
-                  <MenuItem
-                    key={item.label}
-                    item={item}
-                    side="left"
-                    onNavigate={close}
-                  />
-                ))}
+      </header>
+
+      {/* Backdrop overlay for the slide-out sidebar */}
+      <button
+        type="button"
+        tabIndex={-1}
+        aria-label="Close navigation menu"
+        aria-hidden={!open}
+        onClick={close}
+        className={cn(
+          "fixed inset-0 z-[70] bg-black/65 backdrop-blur-sm transition-opacity duration-400",
+          open
+            ? "pointer-events-auto opacity-100"
+            : "pointer-events-none opacity-0",
+        )}
+      />
+
+      {/* Left slide-out standard luxury sidebar drawer */}
+      <aside
+        id="qamar-sidebar-drawer"
+        aria-label="Site navigation"
+        aria-hidden={!open}
+        className={cn(
+          "fixed top-0 left-0 z-[80] flex h-dvh w-[86vw] max-w-[22rem] flex-col justify-between border-r border-gold/25 bg-[#101317]/98 px-6 py-6 text-ink shadow-[24px_0_64px_-16px_rgba(0,0,0,0.88)] backdrop-blur-xl transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] sm:px-8 sm:py-7",
+          open ? "translate-x-0" : "-translate-x-full",
+        )}
+      >
+        <div>
+          {/* Sidebar header */}
+          <div className="flex items-center justify-between border-b border-gold/20 pb-5">
+            <Link
+              href={ROUTES.home}
+              onClick={close}
+              className="flex items-center gap-3"
+            >
+              <Logo className="w-9" sizes="36px" />
+              <div className="flex flex-col">
+                <span className="font-heading text-xl tracking-[0.16em] text-olive uppercase leading-none">
+                  {SITE.name}
+                </span>
+                <span className="mt-1 text-[10px] tracking-[0.22em] text-ink-soft/75 uppercase">
+                  {SITE.tagline}
+                </span>
               </div>
-              <div className="column-middle hidden w-24 xl:block">
-                <Link
-                  href={ROUTES.home}
-                  className="logo hidden origin-center items-center justify-center xl:flex"
-                  aria-label="Qamar Lounge home"
-                >
-                  <Logo className="w-full px-3" seal />
-                </Link>
-              </div>
-              <div className="column-right xl:w-[calc(50%-3rem)]">
-                {RIGHT.map((item) => (
-                  <MenuItem
-                    key={item.label}
-                    item={item}
-                    side="right"
-                    onNavigate={close}
-                  />
-                ))}
-              </div>
-            </div>
+            </Link>
+            <button
+              type="button"
+              onClick={close}
+              aria-label="Close navigation menu"
+              className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-gold/25 text-ink/80 transition-colors duration-200 hover:border-gold hover:bg-gold/10 hover:text-olive"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.75"
+                strokeLinecap="round"
+                aria-hidden="true"
+                className="h-4 w-4"
+              >
+                <path d="M6 6l12 12M18 6L6 18" />
+              </svg>
+            </button>
+          </div>
+
+          {/* Standard editorial navigation links */}
+          <nav aria-label="Sidebar navigation" className="mt-4">
+            <ul className="divide-y divide-gold/15">
+              {SIDEBAR_ITEMS.map((item, idx) => {
+                const isActive =
+                  item.href === ROUTES.home
+                    ? pathname === ROUTES.home
+                    : pathname === item.href;
+                return (
+                  <li key={item.label}>
+                    <Link
+                      href={item.href}
+                      onClick={close}
+                      aria-current={isActive ? "page" : undefined}
+                      className={cn(
+                        "group flex items-center justify-between py-4 transition-colors duration-200",
+                        isActive
+                          ? "text-olive"
+                          : "text-ink/90 hover:text-olive",
+                      )}
+                    >
+                      <span className="flex items-baseline gap-3.5">
+                        <span className="font-heading text-sm tracking-[0.16em] text-gold/65">
+                          0{idx + 1}
+                        </span>
+                        <span className="font-heading text-2xl tracking-[0.12em] uppercase leading-none">
+                          {item.label}
+                        </span>
+                      </span>
+                      <span
+                        aria-hidden="true"
+                        className={cn(
+                          "text-sm transition-transform duration-200 group-hover:translate-x-1",
+                          isActive
+                            ? "text-olive"
+                            : "text-gold/45 group-hover:text-olive",
+                        )}
+                      >
+                        →
+                      </span>
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
           </nav>
-          <div className="mt-16 border-t border-gold/20 pt-8 xl:hidden">
-            <p className="h5 mb-3 text-olive">{SITE.tagline}</p>
-            <address className="text-ink-soft not-italic">
-              {ADDRESS_LINE}
-            </address>
+
+          {/* Primary quick CTA */}
+          <div className="mt-6">
+            <Link
+              href={ROUTES.menu}
+              onClick={close}
+              className="btn btn-primary w-full py-3.5 text-center text-base"
+            >
+              View Full Menu
+            </Link>
+          </div>
+        </div>
+
+        {/* Sidebar footer */}
+        <div className="border-t border-gold/20 pt-5">
+          <p className="text-[11px] tracking-[0.22em] text-olive uppercase">
+            Colindale, London
+          </p>
+          <address className="mt-2 text-xs text-ink-soft not-italic leading-relaxed">
+            {ADDRESS_LINE}
+          </address>
+          <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs">
             <a
-              className="mt-2 inline-block text-ink underline decoration-gold/40 underline-offset-4"
+              href={MAPS.directions}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-olive underline decoration-gold/45 underline-offset-4 transition-colors hover:text-gold-light"
+            >
+              Directions
+            </a>
+            <a
               href={`mailto:${SITE.email}`}
+              className="text-ink-soft underline decoration-gold/30 underline-offset-4 transition-colors hover:text-ink"
             >
               {SITE.email}
             </a>
           </div>
         </div>
-      </div>
-    </header>
+      </aside>
+    </>
   );
 }

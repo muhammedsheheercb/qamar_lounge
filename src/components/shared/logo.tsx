@@ -30,12 +30,12 @@ export function Logo({
           width={asset.width}
           height={asset.height}
           alt="Qamar Lounge"
-          // The header renders a mobile and a desktop crest and hides one with
-          // CSS. Lazy loading skips the hidden one (and React's preload hint);
-          // the visible one is in the viewport, so it loads immediately.
-          loading="lazy"
+          priority
           sizes={sizes}
-          className={cn("h-auto w-full", seal && "crest-seal")}
+          className={cn(
+            "h-auto w-full drop-shadow-[0_4px_18px_rgba(0,0,0,0.85)] brightness-110 contrast-110",
+            seal && "crest-seal",
+          )}
         />
       </span>
     </span>

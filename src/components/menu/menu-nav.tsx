@@ -63,12 +63,17 @@ export function MenuNav({
     const nav = navRef.current;
     if (!nav) return;
     const header = document.querySelector<HTMLElement>("#app .menu");
+    const crest = document.querySelector<HTMLElement>("#app .menu .logo");
     let raf = 0;
     let until = 0;
     const place = () => {
-      const top = header
-        ? Math.max(0, Math.round(header.getBoundingClientRect().bottom))
-        : 0;
+      const headerBottom = header ? header.getBoundingClientRect().bottom : 0;
+      const crestBottom = crest ? crest.getBoundingClientRect().bottom : 0;
+      // Clear the hanging center crest shield whenever the header is visible
+      const top =
+        headerBottom > 4
+          ? Math.max(0, Math.round(Math.max(headerBottom, crestBottom) + 6))
+          : 0;
       nav.style.top = `${top}px`;
       if (nav.getBoundingClientRect().top <= top + 0.5) nav.dataset.stuck = "";
       else delete nav.dataset.stuck;

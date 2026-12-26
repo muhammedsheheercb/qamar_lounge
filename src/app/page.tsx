@@ -14,7 +14,6 @@ import { ShishaLounge } from "@/components/home/shisha-lounge";
 import { SiteShell } from "@/components/layout/site-shell";
 import { TextClipReveal } from "@/components/motion/text-clip-reveal";
 import { Hero, HeroLoader } from "@/components/shared/hero";
-import { PHOTOS } from "@/lib/brand";
 import { dishImage } from "@/lib/dish-image";
 import { findItem, formatPrice } from "@/lib/menu-data";
 import { ROUTES } from "@/lib/routes";
@@ -32,10 +31,10 @@ const PLATE_DEFS: Omit<Plate, "name" | "image">[] = [
     pattern: "outline_fill",
     slug: "lamb-shawarma-platter",
   },
-  { text: "Hummus", pattern: "fill_outline", slug: "hummus" },
+  { text: "Moutabal", pattern: "fill_outline", slug: "moutabal" },
   { text: "Falafel", pattern: "fill_outline", slug: "falafel" },
-  { text: "Lamb\nkibbeh", pattern: "outline_fill", slug: "lamb-kibbeh" },
-  { text: "Kunafa", pattern: "fill_outline", slug: "kunafa" },
+  { text: "Chicken\nburger", pattern: "outline_fill", slug: "chicken-burger" },
+  { text: "Fattoush", pattern: "fill_outline", slug: "fattoush-salad" },
 ];
 
 const PLATES: Plate[] = PLATE_DEFS.map((p) => ({
@@ -48,13 +47,7 @@ export default function HomePage() {
   return (
     <SiteShell variant="home">
       <HeroLoader />
-      <Hero
-        primary="Qamar"
-        secondary="Lounge"
-        title="Qamar Lounge — Lebanese food, drinks and shisha in Colindale, London"
-        image={PHOTOS.heroPlatter}
-        imageClassName="object-[52%_50%]"
-      />
+      <Hero title="Qamar Lounge — Lebanese food, drinks and shisha in Colindale, London" />
       <section className="overflow-hidden">
         <div className="container grid text-center">
           <div className="col-span-10 col-start-2 sm:col-span-6 sm:col-start-4 lg:col-span-4 lg:col-start-5">
