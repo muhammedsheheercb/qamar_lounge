@@ -12,8 +12,11 @@ interface HeroVideoProps {
 }
 
 /**
- * Looping muted hero video that plays smoothly on desktop & mobile, pauses
- * automatically off-screen / in background tabs, and respects reduced motion.
+ * Looping muted hero video tuned for iOS Safari, Android, and desktop.
+ * - Lists H.264 MP4 first so iPhone Safari starts immediately without stalling on WebM.
+ * - Sets `muted`, `defaultMuted`, and `playsinline`/`webkit-playsinline` directly on the DOM node.
+ * - Retries playback on `loadeddata`/`canplay` and on first touch (for iPhone Low Power Mode).
+ * - Pauses off-screen / in background tabs and respects `prefers-reduced-motion`.
  */
 export function HeroVideo({ src, poster, className }: HeroVideoProps) {
   const ref = useRef<HTMLVideoElement>(null);
@@ -24,33 +27,66 @@ export function HeroVideo({ src, poster, className }: HeroVideoProps) {
   useEffect(() => {
     const v = ref.current;
     if (!v) return;
+
+    // iOS Safari strictly requires these properties & attributes before play()
+    v.muted = true;
+    v.defaultMuted = true;
+    v.playsInline = true;
+    v.setAttribute("muted", "");
+    v.setAttribute("playsinline", "");
+    v.setAttribute("webkit-playsinline", "");
+
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
     let visible = true;
 
-    const sync = () => {
-      if (visible && !reduced.matches && !document.hidden) {
-        v.play().catch(() => {});
-      } else {
+    const tryPlay = () => {
+      if (!visible || reduced.matches || document.hidden) {
         v.pause();
+        return;
       }
+      v.muted = true;
+      const promise = v.play();
+      if (promise) promise.catch(() => {});
     };
 
     const io = new IntersectionObserver(
       ([entry]) => {
         visible = entry.isIntersecting;
-        sync();
+        tryPlay();
       },
       { rootMargin: "120px 0px" },
     );
     io.observe(v);
-    sync();
 
-    reduced.addEventListener("change", sync);
-    document.addEventListener("visibilitychange", sync);
+    // Trigger playback immediately and as soon as iOS buffers the first frame
+    tryPlay();
+    v.addEventListener("loadedmetadata", tryPlay);
+    v.addEventListener("canplay", tryPlay);
+
+    // Fallback for iPhone Low Power Mode where autoplay waits for first gesture
+    const onFirstGesture = () => {
+      tryPlay();
+    };
+    window.addEventListener("touchstart", onFirstGesture, {
+      passive: true,
+      once: true,
+    });
+    window.addEventListener("pointerdown", onFirstGesture, {
+      passive: true,
+      once: true,
+    });
+
+    reduced.addEventListener("change", tryPlay);
+    document.addEventListener("visibilitychange", tryPlay);
+
     return () => {
       io.disconnect();
-      reduced.removeEventListener("change", sync);
-      document.removeEventListener("visibilitychange", sync);
+      v.removeEventListener("loadedmetadata", tryPlay);
+      v.removeEventListener("canplay", tryPlay);
+      window.removeEventListener("touchstart", onFirstGesture);
+      window.removeEventListener("pointerdown", onFirstGesture);
+      reduced.removeEventListener("change", tryPlay);
+      document.removeEventListener("visibilitychange", tryPlay);
     };
   }, []);
 
@@ -62,6 +98,8 @@ export function HeroVideo({ src, poster, className }: HeroVideoProps) {
       muted
       loop
       playsInline
+      controls={false}
+      disablePictureInPicture
       preload="auto"
       tabIndex={-1}
       aria-hidden="true"
@@ -74,8 +112,9 @@ export function HeroVideo({ src, poster, className }: HeroVideoProps) {
         />
       ) : (
         <>
-          <source src={`${src}.webm`} type="video/webm" />
+          {/* H.264 MP4 first for iOS Safari compatibility */}
           <source src={`${src}.mp4`} type="video/mp4" />
+          <source src={`${src}.webm`} type="video/webm" />
         </>
       )}
     </video>
