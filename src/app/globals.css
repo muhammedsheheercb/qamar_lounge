@@ -616,6 +616,16 @@ html:has(.hero-animation-enabled:not(.enable-scroll)) {
 .hero-animation-enabled:not(.hero-animation-started) .block-hero img {
   scale: 0.75;
 }
+.hero-animation-enabled:not(.hero-animation-started) .block-hero .hero-reveal {
+  opacity: 0;
+  translate: 0 1.25rem;
+  pointer-events: none;
+}
+.hero-animation-enabled .block-hero .hero-reveal {
+  transition:
+    opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1) 2.75s,
+    translate 0.8s cubic-bezier(0.22, 1, 0.36, 1) 2.75s;
+}
 .hero-animation-enabled:not(.hero-animation-started)
   .cinema-title:nth-child(2n)
   .owow-marquee-inner {

@@ -119,18 +119,20 @@ export function Hero({ title }: HeroProps) {
         className="pointer-events-none absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-paper via-paper/55 to-transparent"
       />
 
-      {/* Minimal centered title & primary action */}
+      {/* Minimal centered title & CTA (fades in after the intro crest glides up) */}
       <div className="hero-grid container relative z-[2] flex h-full flex-col items-center justify-center pt-8 pb-16 text-center">
-        <h1 className="font-display text-[clamp(3.2rem,12vw,7.5rem)] leading-[0.86] tracking-[0.04em] text-ink uppercase drop-shadow-[0_12px_36px_rgba(0,0,0,0.85)]">
-          Qamar <span className="text-gold-foil">Lounge</span>
-        </h1>
-        <div className="mt-6">
-          <Link
-            href={ROUTES.menu}
-            className="btn btn-primary btn-icon text-base sm:text-lg"
-          >
-            Explore Menu
-          </Link>
+        <div className="hero-reveal flex flex-col items-center">
+          <h1 className="font-display text-[clamp(3.2rem,12vw,7.5rem)] leading-[0.86] tracking-[0.04em] text-ink uppercase drop-shadow-[0_12px_36px_rgba(0,0,0,0.85)]">
+            Qamar <span className="text-gold-foil">Lounge</span>
+          </h1>
+          <div className="mt-6">
+            <Link
+              href={ROUTES.menu}
+              className="btn btn-primary btn-icon text-base sm:text-lg"
+            >
+              Explore Menu
+            </Link>
+          </div>
         </div>
       </div>
 

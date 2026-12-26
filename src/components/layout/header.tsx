@@ -237,8 +237,8 @@ export function Header() {
                 className="pointer-events-none absolute inset-x-[4px] top-0 bottom-[4px] rounded-b-full border-x border-b border-gold/30 transition-colors duration-300 group-hover:border-gold/55"
               />
               <Logo
-                className="relative z-[1] w-10 sm:w-14 lg:w-16"
-                sizes="72px"
+                className="relative z-[1] w-11 sm:w-14 lg:w-16"
+                sizes="256px"
               />
             </Link>
           </div>
